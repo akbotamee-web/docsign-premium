@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="ru" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DocSign — электронная подпись документов онлайн в Казахстане</title>
+  <meta name="description" content="DocSign.kz — сервис электронной подписи для физических и юридических лиц. Подписывайте PDF-документы онлайн с помощью ЭЦП или eGov Mobile, не выходя из дома.">
+  <meta name="theme-color" content="#2a0f66">
+  <meta property="og:title" content="DocSign — подписывайте документы, не выходя из дома">
+  <meta property="og:description" content="Электронная подпись документов онлайн: ЭЦП, eGov Mobile, облачное хранение и коллективное подписание до 5 участников.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="/static/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/static/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/playfair-display-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/playfair-display-500-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/css/fonts.css">
+  <link rel="stylesheet" href="/static/css/docsign.css">
+  <link rel="stylesheet" href="/static/css/how.css">
+  <link rel="stylesheet" href="/static/css/sections-core.css">
+  <link rel="stylesheet" href="/static/css/sections-cta.css">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+</head>
+<body id="top">
+
+<!-- ======================================================================
+     SVG icon sprite + reusable 3D wax seal / QR pattern
+     ====================================================================== -->
+<svg class="svg-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <linearGradient id="sealGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff9e88"/><stop offset=".36" stop-color="#e5644f"/><stop offset=".72" stop-color="#b74336"/><stop offset="1" stop-color="#7d2620"/>
+    </linearGradient>
+    <radialGradient id="sealInner" cx=".34" cy=".26" r=".86">
+      <stop offset="0" stop-color="#ffb39f"/><stop offset=".42" stop-color="#ea735e"/><stop offset=".82" stop-color="#bd493c"/><stop offset="1" stop-color="#8f2f27"/>
+    </radialGradient>
+    <linearGradient id="sealRim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe7e0" stop-opacity=".95"/><stop offset=".5" stop-color="#ffbba9" stop-opacity=".18"/><stop offset="1" stop-color="#611c19" stop-opacity=".6"/>
+    </linearGradient>
+    <radialGradient id="sealGloss" cx=".3" cy=".2" r=".5">
+      <stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <symbol id="seal-art" viewBox="0 0 140 140">
+    <path d="M62.4 9.7Q70 6 77.6 9.7Q85.1 13.5 93.6 14Q102 14.6 106.7 21.6Q111.4 28.6 118.4 33.3Q125.4 38 126 46.4Q126.5 54.9 130.3 62.4Q134 70 130.3 77.6Q126.5 85.1 126 93.6Q125.4 102 118.4 106.7Q111.4 111.4 106.7 118.4Q102 125.4 93.6 126Q85.1 126.5 77.6 130.3Q70 134 62.4 130.3Q54.9 126.5 46.4 126Q38 125.4 33.3 118.4Q28.6 111.4 21.6 106.7Q14.6 102 14 93.6Q13.5 85.1 9.7 77.6Q6 70 9.7 62.4Q13.5 54.9 14 46.4Q14.6 38 21.6 33.3Q28.6 28.6 33.3 21.6Q38 14.6 46.4 14Q54.9 13.5 62.4 9.7Z" fill="url(#sealGrad)"/>
+    <path d="M62.4 9.7Q70 6 77.6 9.7Q85.1 13.5 93.6 14Q102 14.6 106.7 21.6Q111.4 28.6 118.4 33.3Q125.4 38 126 46.4Q126.5 54.9 130.3 62.4Q134 70 130.3 77.6Q126.5 85.1 126 93.6Q125.4 102 118.4 106.7Q111.4 111.4 106.7 118.4Q102 125.4 93.6 126Q85.1 126.5 77.6 130.3Q70 134 62.4 130.3Q54.9 126.5 46.4 126Q38 125.4 33.3 118.4Q28.6 111.4 21.6 106.7Q14.6 102 14 93.6Q13.5 85.1 9.7 77.6Q6 70 9.7 62.4Q13.5 54.9 14 46.4Q14.6 38 21.6 33.3Q28.6 28.6 33.3 21.6Q38 14.6 46.4 14Q54.9 13.5 62.4 9.7Z" fill="none" stroke="url(#sealRim)" stroke-width="2.4"/>
+    <circle cx="70" cy="70" r="45" fill="url(#sealInner)" stroke="rgba(227,219,253,.5)" stroke-width="2.2"/>
+    <circle cx="70" cy="70" r="39" fill="none" stroke="rgba(32,12,79,.42)" stroke-width="1.6"/>
+    <circle cx="70" cy="70" r="39" fill="none" stroke="rgba(217,208,252,.46)" stroke-width="1.6" stroke-dasharray="3 5"/>
+    <path d="M49 67Q70 36 91 67" fill="none" stroke="url(#sealRim)" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+    <path d="M52 71l12 12 24-27" fill="none" stroke="#faf7f6" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M52 71l12 12 24-27" fill="none" stroke="rgba(40,14,98,.35)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(1 2)"/>
+    <ellipse cx="55" cy="42" rx="26" ry="14" fill="url(#sealGloss)" transform="rotate(-24 55 42)" opacity=".55"/>
+  </symbol>
+  <symbol id="qr-mini" viewBox="0 0 84 84">
+    <rect x="0" y="0" width="28" height="28" rx="3" fill="#2a0f66"/><rect x="4" y="4" width="20" height="20" rx="2" fill="#fff"/><rect x="8" y="8" width="12" height="12" rx="1.5" fill="#2a0f66"/>
+    <rect x="56" y="0" width="28" height="28" rx="3" fill="#2a0f66"/><rect x="60" y="4" width="20" height="20" rx="2" fill="#fff"/><rect x="64" y="8" width="12" height="12" rx="1.5" fill="#2a0f66"/>
+    <rect x="0" y="56" width="28" height="28" rx="3" fill="#2a0f66"/><rect x="4" y="60" width="20" height="20" rx="2" fill="#fff"/><rect x="8" y="64" width="12" height="12" rx="1.5" fill="#2a0f66"/>
+    <rect x="36" y="36" width="20" height="20" rx="3" fill="#2a0f66"/><rect x="40" y="40" width="12" height="12" rx="2" fill="#fff"/><rect x="44" y="44" width="4" height="4" rx="1" fill="#2a0f66"/>
+    <g fill="#2a0f66">
+      <rect x="32" y="4" width="4" height="4"/><rect x="40" y="4" width="4" height="4"/><rect x="32" y="12" width="4" height="4"/><rect x="36" y="16" width="4" height="8"/><rect x="44" y="16" width="4" height="4"/><rect x="48" y="20" width="4" height="8"/><rect x="40" y="24" width="4" height="4"/>
+      <rect x="56" y="32" width="4" height="4"/><rect x="64" y="36" width="8" height="4"/><rect x="72" y="32" width="4" height="4"/><rect x="76" y="40" width="4" height="8"/><rect x="60" y="44" width="4" height="8"/><rect x="68" y="48" width="4" height="4"/><rect x="56" y="48" width="4" height="4"/>
+      <rect x="72" y="56" width="4" height="8"/><rect x="76" y="64" width="4" height="4"/><rect x="72" y="72" width="8" height="4"/><rect x="60" y="56" width="4" height="4"/><rect x="64" y="64" width="4" height="8"/><rect x="68" y="72" width="4" height="4"/><rect x="60" y="76" width="4" height="8"/><rect x="68" y="80" width="8" height="4"/>
+      <rect x="32" y="60" width="4" height="8"/><rect x="40" y="64" width="4" height="4"/><rect x="48" y="60" width="4" height="8"/><rect x="32" y="72" width="8" height="4"/><rect x="40" y="76" width="4" height="4"/><rect x="48" y="80" width="8" height="4"/><rect x="56" y="76" width="4" height="4"/>
+      <rect x="0" y="32" width="4" height="4"/><rect x="8" y="36" width="8" height="4"/><rect x="16" y="32" width="4" height="4"/><rect x="20" y="40" width="4" height="8"/><rect x="4" y="44" width="4" height="8"/><rect x="12" y="48" width="4" height="4"/><rect x="24" y="48" width="4" height="4"/>
+    </g>
+  </symbol>
+
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.4c0 4.6 3 8 7.5 9.6 4.5-1.6 7.5-5 7.5-9.6V6L12 3Z"/><path d="m8.8 12 2.2 2.2 4.2-4.5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.4 4.4L19 7.2"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.2 2.8 2.8 5.2-5.7"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5L8 5.5Z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5 4.8 13.4h6L10 21.5l8.8-11.2h-6.1L13 2.5Z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M2.8 19.5c.5-3.3 2.9-5.3 6.2-5.3s5.7 2 6.2 5.3"/><path d="M15.8 5.2a3 3 0 0 1 0 5.8M17.2 14.5c2.3.4 3.8 2.1 4 4.6"/></symbol>
+  <symbol id="i-smartphone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="3"/><path d="M10.5 18.3h3"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7.2 18.5h10.3a4.2 4.2 0 0 0 .7-8.3A6 6 0 0 0 6.6 9.4a4.6 4.6 0 0 0 .6 9.1Z"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.2h7a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7.5Z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6v-17Z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6M9 8.8h2.5"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15.5" r="4"/><path d="m11 12.5 8.5-8.5M16 7.5l2.6 2.6M13.5 10l2.2 2.2"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.2"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1.2"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1.2"/><path d="M14 14h2.5v2.5H14zM18 18h2.5v2.5H18zM14 19.5h1.5M19.5 14H21M17.5 14v2"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15.5V4.5M7.5 8.5 12 4l4.5 4.5M4.5 15.5v3a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="m4.5 8 7.5 5.5L19.5 8"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.3l3.3 2"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 21.5 20h-19L12 3.5Z"/><path d="M12 9.5v5M12 17.3v.2"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.2"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7.5h16M4 12h16M4 16.5h10"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="m4 20 4.2-1 10.6-10.6a2.1 2.1 0 0 0-3-3L5.2 16 4 20Z"/><path d="m13.8 7.4 3 3M4 20h7"/></symbol>
+  <symbol id="i-fingerprint" viewBox="0 0 24 24"><path d="M5.5 10.5a6.5 6.5 0 0 1 13 0c0 4-1.3 7-2.6 9.5M8 11a4 4 0 0 1 8 0c0 3.3-.8 6.2-2 8.6M10.5 11.2a1.5 1.5 0 0 1 3 0c0 2.8-.5 5-1.4 7.2M5 14c.3 1.7.2 3.3-.4 5M19 14.2c-.2 2.2-.8 4-1.5 5.5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.2 5.9-.8L12 3.5Z"/></symbol>
+</svg>
+
+<a class="skip-link" href="#main">Перейти к содержанию</a>
+
+<!-- ======================================================================
+     HEADER
+     ====================================================================== -->
+<header class="site-header" data-header>
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="DocSign — на главную">
+      <svg class="brand__mark" viewBox="0 0 48 42" aria-hidden="true">
+        <defs>
+          <linearGradient id="bmA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5f3ae2"/><stop offset="1" stop-color="#31117d"/></linearGradient>
+          <linearGradient id="bmB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a393f2"/><stop offset="1" stop-color="#4a22d4"/></linearGradient>
+        </defs>
+        <path d="M4 30C4 17 13 7 27 4c-5 6-8 13-9 22-5 3-10 4-14 4Z" fill="url(#bmA)"/>
+        <path d="M16 37c1-11 9-22 27-30-6 8-10 18-11 29-6 2-11 3-16 1Z" fill="url(#bmB)"/>
+      </svg>
+      <span class="brand__word">DOCSIGN</span>
+    </a>
+
+    <nav class="main-nav" aria-label="Основная навигация">
+      <a class="nav-link" href="#how" data-spy-link>Как это работает</a>
+      <a class="nav-link" href="#features" data-spy-link>Возможности</a>
+      <a class="nav-link" href="#security" data-spy-link>Безопасность</a>
+      <a class="nav-link" href="#pricing" data-spy-link>Тарифы</a>
+      <a class="nav-link" href="#faq" data-spy-link>Вопросы</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="btn btn--primary header-login" data-bs-toggle="modal" data-bs-target="#authModal" aria-haspopup="dialog">
+        Войти
+        <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+      </button>
+      <button type="button" class="nav-toggle" id="navToggle" aria-controls="mobileNav" aria-expanded="false" aria-label="Открыть меню">
+        <svg class="icon nav-toggle__open" aria-hidden="true"><use href="#i-menu"></use></svg>
+        <svg class="icon nav-toggle__close" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+    </div>
+  </div>
+  <span class="scroll-progress" data-scroll-progress aria-hidden="true"></span>
+</header>
+
+<!-- Mobile navigation sheet -->
+<div class="mobile-nav" id="mobileNav" hidden>
+  <nav class="mobile-nav__links" aria-label="Мобильная навигация">
+    <a class="mobile-nav__link" href="#how" data-nav-close>Как это работает <span>01</span></a>
+    <a class="mobile-nav__link" href="#features" data-nav-close>Возможности <span>02</span></a>
+    <a class="mobile-nav__link" href="#security" data-nav-close>Безопасность <span>03</span></a>
+    <a class="mobile-nav__link" href="#pricing" data-nav-close>Тарифы <span>04</span></a>
+    <a class="mobile-nav__link" href="#faq" data-nav-close>Вопросы и ответы <span>05</span></a>
+  </nav>
+  <div class="mobile-nav__actions">
+    <button type="button" class="btn btn--primary btn--block" data-bs-toggle="modal" data-bs-target="#authModal">
+      Войти в DocSign
+      <span class="btn__arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+    </button>
+    <a class="btn btn--outline btn--block" href="/tariffs">Тарифы и оплата</a>
+  </div>
+  <p class="mobile-nav__note">ЭЦП через NCALayer или eGov Mobile — два безопасных способа входа.</p>
+</div>
+
+<main id="main">
+
+<!-- ======================================================================
+     HERO
+     ====================================================================== -->
+<section class="hero" id="hero" aria-labelledby="hero-title">
+  <span class="hero-spot" aria-hidden="true"></span>
+  <div class="hero-light" aria-hidden="true">
+    <canvas class="hero-ribbon-shadow"></canvas>
+    <canvas class="hero-ribbon"></canvas>
+  </div>
+
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="hero-reliability hero-anim">
+          <span class="hero-reliability__icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg></span>
+          <span class="hero-reliability__text">
+            <strong>Надёжная электронная подпись</strong>
+            <span>в Казахстане</span>
+          </span>
+        </div>
+
+        <h1 class="hero-title hero-anim" id="hero-title">
+          <span class="hero-title__line">Подписывайте</span>
+          <span class="hero-title__line">документы.</span>
+          <span class="hero-title__accent">Не выходя из дома.</span>
+          <svg class="title-swoosh" viewBox="0 0 430 24" aria-hidden="true" focusable="false">
+            <path d="M8 9C104 21 296 21 420 6" />
+          </svg>
+        </h1>
+
+        <p class="hero-lead hero-anim"><strong>DocSign.kz</strong>&nbsp;— сервис электронной подписи для физических и юридических лиц.</p>
+
+        <div class="hero-actions hero-anim">
+          <button type="button" class="btn btn--primary btn--lg" data-bs-toggle="modal" data-bs-target="#authModal" aria-haspopup="dialog">
+            Войти и подписать
+            <span class="btn__arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+          </button>
+          <a class="link-play" href="#how">
+            <span class="link-play__icon"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></span>
+            Как это работает
+          </a>
+        </div>
+      </div>
+
+      <!-- 3D scene: glass slab, paper, signature, wax seal, pen, glass tiles -->
+      <div class="hero-visual">
+        <div class="hero-stage" role="img" aria-label="Объёмная 3D-сцена: документ DocSign с подписью и бордовой восковой печатью на стеклянной подставке, защищённый замком и облачным хранилищем">
+          <span class="stage-glow" aria-hidden="true"></span>
+
+          <!-- Glass slab -->
+          <div class="art-slab" data-depth="0.6" aria-hidden="true">
+            <div class="slab-float">
+              <div class="glass-slab slab--back"></div>
+              <div class="glass-slab slab--front"></div>
+            </div>
+          </div>
+
+          <!-- Podium -->
+          <div class="art-podium" data-depth="0.35" aria-hidden="true">
+            <div class="podium-float">
+              <span class="podium-glow"></span>
+              <span class="podium-top"></span>
+            </div>
+          </div>
+
+          <!-- Paper document -->
+          <div class="art-paper" data-depth="0.85" aria-hidden="true">
+            <div class="paper-float"><div class="paper-sway"><div class="paper-press">
+              <div class="paper-tilt">
+                <div class="paper-sheet">
+                  <span class="paper-fold"></span>
+                  <div class="paper-head">
+                    <span class="paper-logo">
+                      <svg viewBox="0 0 24 24"><path d="M3 16C3 9 8 4 15 2.5 12 6 10.5 9.5 10 14c-2.5 1.6-4.8 2-7 2ZM9 20c.6-6 4.6-11.5 13-15-3 4-5 9-5.7 14.6C13 21 11 21 9 20Z" fill="currentColor"/></svg>
+                      DOCSIGN
+                    </span>
+                    <span class="paper-type">Договор</span>
+                  </div>
+                  <div class="paper-title"><span></span><span></span></div>
+                  <div class="paper-copy">
+                    <span></span><span></span><span></span><span></span><span></span><span></span><span class="is-short"></span>
+                  </div>
+                  <div class="paper-table"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  <div class="paper-sign">
+                    <svg class="signature-svg" viewBox="0 0 180 66" focusable="false">
+                      <path class="signature-path" d="M6 50C15 20 25 10 31 22c6 12-8 27-16 21-7-6 14-20 28-17 13 3 10 17 2 17 12-8 24-32 34-25 8 6-3 21 9 18 15-4 25-12 39-10 11 2 19 6 33-4"/>
+                      <path class="signature-underline" d="M8 58c44-6 108-6 164-2"/>
+                      <circle class="sig-nib" r=".5" fill="none"/>
+                    </svg>
+                    <small>Подписано онлайн</small>
+                  </div>
+                  <span class="paper-stamp">DocSign</span>
+                  <span class="paper-glare"></span>
+                  <canvas class="paper-ink"></canvas>
+                </div>
+              </div>
+            </div></div></div>
+          </div>
+
+          <!-- Pen -->
+          <div class="art-pen" data-depth="1.15" aria-hidden="true">
+            <div class="pen-float"><div class="pen-svg-wrap">
+              <div class="pen-body">
+                <img src="/static/assets/pen-3d.webp" width="246" height="736" alt="">
+                <svg class="pen-svg" viewBox="0 0 70 340" focusable="false"><circle class="pen-tip" cx="35.5" cy="336" r=".5" fill="none"/></svg>
+              </div>
+            </div></div>
+          </div>
+
+          <!-- Wax seal -->
+          <div class="art-seal" data-depth="1.3" aria-hidden="true">
+            <div class="seal-float">
+              <span class="seal-shadow"></span><span class="seal-ring"></span>
+              <div class="seal-3d"><img src="/static/assets/seal-3d.webp" width="440" height="440" alt=""></div>
+            </div>
+          </div>
+
+          <!-- Floating glass icon tiles -->
+          <div class="art-tile tile--lock" data-depth="1.45" aria-hidden="true">
+            <div class="tile-float"><span class="glass-tile"><svg class="icon"><use href="#i-lock"></use></svg></span></div>
+          </div>
+          <div class="art-tile tile--cloud" data-depth="1.25" aria-hidden="true">
+            <div class="tile-float"><span class="glass-tile"><svg class="icon"><use href="#i-cloud"></use></svg></span></div>
+          </div>
+          <!-- Security pill -->
+          <div class="security-pill">
+            <span class="security-pill__icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg></span>
+            <span class="security-pill__text">
+              <strong>Ваши данные</strong>
+              <span>под надёжной защитой</span>
+            </span>
+          </div>
+        </div>
+        <div class="hero-sign">
+          <button type="button" class="hero-sign__btn" data-hero-sign><svg class="icon" aria-hidden="true"><use href="#i-pen"></use></svg><span data-hero-sign-label aria-live="polite">Попробуйте подписать</span></button>
+          <small>Пример, не настоящая подпись</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero bottom links -->
+    <div class="hero-benefits" data-stagger>
+      <a class="hero-benefit" href="#features" data-reveal>
+        <span class="hero-benefit__icon"><svg class="icon" aria-hidden="true"><use href="#i-bolt"></use></svg></span>
+        <span class="hero-benefit__body"><strong>Подписание онлайн</strong><span>Быстро и удобно</span></span>
+        <span class="hero-benefit__arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+      </a>
+      <a class="hero-benefit" href="#security" data-reveal>
+        <span class="hero-benefit__icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg></span>
+        <span class="hero-benefit__body"><strong>Безопасно и надёжно</strong><span>Вход через ЭЦП или eGov</span></span>
+        <span class="hero-benefit__arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+      </a>
+      <a class="hero-benefit" href="#features" data-reveal>
+        <span class="hero-benefit__icon"><svg class="icon" aria-hidden="true"><use href="#i-folder"></use></svg></span>
+        <span class="hero-benefit__body"><strong>Все документы в одном месте</strong><span>Доступ 24/7</span></span>
+        <span class="hero-benefit__arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     HOW IT WORKS
+     ====================================================================== -->
+<section class="section how" id="how" data-spy aria-labelledby="how-title">
+  <div class="container how-copy">
+    <span class="eyebrow">Как это работает</span>
+    <h2 class="section-title how-title" id="how-title">Три шага до <em>подписанного</em> документа</h2>
+    <p class="lead how-lead">Загрузите PDF, пригласите участников и подпишите документ онлайн. Всё просто, быстро и безопасно.</p>
+  </div>
+
+  <!-- On computers this block stays on screen while scrolling leads the document through the steps (how-scene.js).
+       On phones and tablets the same scene plays by itself, 15 seconds in a loop. -->
+  <div class="how-track">
+    <div class="how-stage">
+      <div class="how-light" aria-hidden="true"><canvas class="how-ribbon-shadow"></canvas><canvas class="how-ribbon"></canvas></div>
+
+      <figure class="how-media">
+        <div class="how-demo" role="img" aria-label="Демонстрация интерфейса DocSign: выбор и загрузка PDF, приглашение до 4 участников, выбор ЭЦП или eGov Mobile, подтверждение и бордовая печать «Подписано»">
+          <div class="how-tilt"><div class="how-rig" data-method="egov" aria-hidden="true">
+
+            <!-- Service window -->
+            <div class="demo-app">
+              <div class="demo-app__bar">
+                <span class="demo-app__brand"><span class="demo-app__mark"><svg class="icon"><use href="#i-check"></use></svg></span>DocSign</span>
+                <span class="demo-app__doc"><svg class="icon"><use href="#i-file"></use></svg>Договор_поставки.pdf</span>
+                <span class="demo-app__lock"><svg class="icon"><use href="#i-lock"></use></svg>Защищено</span>
+              </div>
+
+              <div class="demo-bay"><div class="demo-bay__empty"><svg class="icon"><use href="#i-file"></use></svg><span>Документ появится здесь</span></div></div>
+
+              <div class="demo-panel">
+                <!-- 1. Upload -->
+                <div class="demo-scene demo-scene--upload">
+                  <div class="demo-scene__top"><span class="demo-tag">Шаг 1 из 3</span><span class="demo-chip">PDF</span></div>
+                  <strong class="demo-scene__title">Загрузка документа</strong>
+                  <div class="demo-pick">
+                    <span class="demo-pick__icon"><svg class="icon"><use href="#i-upload"></use></svg></span>
+                    <b>Выберите документ</b>
+                    <small>Файл в формате PDF</small>
+                    <span class="demo-pick__btn">Выбрать файл</span>
+                  </div>
+                  <div class="demo-file">
+                    <div class="demo-drop">
+                      <span class="demo-drop__icon"><svg class="icon"><use href="#i-file"></use></svg></span>
+                      <span class="demo-drop__info"><b>Договор_поставки.pdf</b><small>1,2 МБ · 4 страницы</small></span>
+                      <span class="demo-drop__ok"><svg class="icon"><use href="#i-check"></use></svg></span>
+                      <span class="demo-drop__bar"><i></i></span>
+                    </div>
+                    <div class="demo-row"><span>Страницы для подписи</span><b>Подготовлены</b></div>
+                    <div class="demo-row"><span>Статус</span><b>Готов к отправке</b></div>
+                  </div>
+                </div>
+
+                <!-- 2. Participants -->
+                <div class="demo-scene demo-scene--team">
+                  <div class="demo-scene__top"><span class="demo-tag">Шаг 2 из 3</span><span class="demo-chip"><svg class="icon"><use href="#i-users"></use></svg>До 5 человек</span></div>
+                  <strong class="demo-scene__title">Участники подписания</strong>
+                  <ul class="demo-people">
+                  <li class="demo-person demo-person--host">
+                    <span class="demo-ava demo-ava--you">Вы</span>
+                    <span class="demo-who"><b>Иван Иванов</b><small>Инициатор подписания</small></span>
+                    <span class="demo-state demo-state--host">Организатор</span>
+                  </li>
+                  <li class="demo-person">
+                    <span class="demo-ava">АС</span>
+                    <span class="demo-who"><b>Айгерим Смагулова</b><small>aigerim@example.com</small></span>
+                    <span class="demo-state"><svg class="icon"><use href="#i-check"></use></svg>Приглашена</span>
+                  </li>
+                  <li class="demo-person">
+                    <span class="demo-ava">ДК</span>
+                    <span class="demo-who"><b>Данияр Ким</b><small>daniyar@example.com</small></span>
+                    <span class="demo-state"><svg class="icon"><use href="#i-check"></use></svg>Приглашён</span>
+                  </li>
+                  <li class="demo-person">
+                    <span class="demo-ava">ГА</span>
+                    <span class="demo-who"><b>Гүлнар Ахметова</b><small>gulnar@example.com</small></span>
+                    <span class="demo-state"><svg class="icon"><use href="#i-check"></use></svg>Приглашена</span>
+                  </li>
+                  <li class="demo-person">
+                    <span class="demo-ava">ЕС</span>
+                    <span class="demo-who"><b>Ерлан Садыков</b><small>yerlan@example.com</small></span>
+                    <span class="demo-state"><svg class="icon"><use href="#i-check"></use></svg>Приглашён</span>
+                  </li>
+                  </ul>
+                  <div class="demo-add"><svg class="icon"><use href="#i-users"></use></svg>Добавить участника<span>+</span></div>
+                  <div class="demo-limit"><svg class="icon"><use href="#i-info"></use></svg>Можно пригласить до 4 участников</div>
+                </div>
+
+                <!-- 3. Signing method -->
+                <div class="demo-scene demo-scene--sign">
+                  <div class="demo-scene__top"><span class="demo-tag">Шаг 3 из 3</span><span class="demo-chip"><svg class="icon"><use href="#i-shield"></use></svg>Безопасно</span></div>
+                  <strong class="demo-scene__title">Способ подписания</strong>
+                  <div class="demo-methods">
+                    <div class="demo-method demo-method--ecp" data-how-method="ecp">
+                      <span class="demo-method__icon"><svg class="icon"><use href="#i-key"></use></svg></span>
+                      <span class="demo-method__text"><b>ЭЦП</b><small>Ключ на компьютере</small></span>
+                      <span class="demo-method__radio"><svg class="icon"><use href="#i-check"></use></svg></span>
+                    </div>
+                    <div class="demo-method demo-method--egov" data-how-method="egov">
+                      <span class="demo-method__icon"><svg class="icon"><use href="#i-smartphone"></use></svg></span>
+                      <span class="demo-method__text"><b>eGov Mobile</b><small>Подтверждение в приложении</small></span>
+                      <span class="demo-method__radio"><svg class="icon"><use href="#i-check"></use></svg></span>
+                    </div>
+                  </div>
+                  <div class="demo-signing"><i class="demo-spinner"></i><span class="on-egov">Подтвердите подпись в eGov Mobile…</span><span class="on-ecp">Подтвердите подпись ключом ЭЦП…</span></div>
+                </div>
+
+                <!-- 4. Signed -->
+                <div class="demo-scene demo-scene--done">
+                  <span class="demo-done__badge"><svg class="icon"><use href="#i-check"></use></svg></span>
+                  <strong class="demo-scene__title">Документ подписан</strong>
+                  <span class="demo-done__sub"><span class="on-egov">Подпись подтверждена через eGov Mobile</span><span class="on-ecp">Подпись подтверждена через ЭЦП</span></span>
+                  <div class="demo-done__recap">
+                    <span><svg class="icon"><use href="#i-users"></use></svg>5 участников</span>
+                    <span><svg class="icon"><use href="#i-file"></use></svg>PDF · 4 страницы</span>
+                  </div>
+                  <div class="demo-saved"><svg class="icon"><use href="#i-cloud"></use></svg>Сохранён в вашем аккаунте</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- The document itself: one object for the whole story -->
+            <div class="how-sheet"><div class="how-sheet__move"><div class="how-sheet__drag"><div class="how-sheet__paper">
+              <span class="paper-fold"></span>
+              <div class="sheet-meta"><span><svg viewBox="0 0 24 24"><path d="M3 16C3 9 8 4 15 2.5 12 6 10.5 9.5 10 14c-2.5 1.6-4.8 2-7 2ZM9 20c.6-6 4.6-11.5 13-15-3 4-5 9-5.7 14.6C13 21 11 21 9 20Z" fill="currentColor"/></svg>DOCSIGN</span><span>№ 24-08</span></div>
+              <strong class="sheet-title">Договор поставки</strong>
+              <div class="sheet-lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="sheet-table"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <ul class="sheet-fields">
+                <li class="sheet-field"><svg viewBox="0 0 90 36"><path pathLength="1" d="M4 30C12 10 19 5 22 13s-6 18-11 15 10-17 19-15-1 15 6 13 9-13 16-12 3 12 11 10 11-8 20-10"/></svg><span>Иванов И. И.</span></li>
+                <li class="sheet-field"><svg viewBox="0 0 90 36"><path pathLength="1" d="M5 26c8 4 14-18 18-20s-3 24 3 20 7-17 12-16-2 15 4 15 10-12 15-11 1 11 8 10 13-6 22-8"/></svg><span>Смагулова А.</span></li>
+                <li class="sheet-field"><svg viewBox="0 0 90 36"><path pathLength="1" d="M4 20C10 6 20 4 18 14S8 30 14 28 30 8 34 10s-6 16 0 16 10-14 15-12-1 12 6 11 14-8 28-6"/></svg><span>Ким Д.</span></li>
+                <li class="sheet-field"><svg viewBox="0 0 90 36"><path pathLength="1" d="M6 28c2-14 12-26 14-18S10 30 18 26s8-16 13-14-3 14 3 14 9-10 14-10 2 9 9 8 12-9 24-9"/></svg><span>Ахметова Г.</span></li>
+                <li class="sheet-field"><svg viewBox="0 0 90 36"><path pathLength="1" d="M4 14c10-8 18-8 16 2S6 30 14 28 32 6 36 8s-9 18-2 18 12-16 17-14-2 13 5 12 12-7 25-9"/></svg><span>Садыков Е.</span></li>
+              </ul>
+              <span class="sheet-scan"></span>
+              <div class="sheet-seal">
+                <span class="sheet-seal__ring"></span>
+                <div class="sheet-seal__wax"><img src="/static/assets/seal-3d.webp" width="440" height="440" alt="" loading="lazy"></div>
+                <span class="sheet-seal__label">Подписано</span>
+              </div>
+            </div></div></div></div>
+
+            <!-- Each participant gets a place on the document -->
+            <svg class="how-threads"></svg>
+
+            <!-- Confirmation: phone or key -->
+            <div class="how-device how-device--egov">
+              <div class="how-phone">
+                <div class="how-phone__screen">
+                  <span class="how-phone__top"><i></i></span>
+                  <b class="how-phone__app">eGov Mobile</b>
+                  <div class="how-phone__doc"><svg class="icon"><use href="#i-file"></use></svg><span>Договор_поставки.pdf</span></div>
+                  <span class="how-phone__ask">Подтверждение в приложении</span>
+                  <span class="how-phone__btn"><span>Подтвердить</span></span>
+                  <span class="how-ok"><svg class="icon"><use href="#i-check"></use></svg></span>
+                </div>
+              </div>
+            </div>
+            <div class="how-device how-device--ecp">
+              <div class="how-key">
+                <div class="how-key__head"><span><svg class="icon"><use href="#i-key"></use></svg></span><b>ЭЦП</b><small>Ключ на компьютере</small></div>
+                <div class="how-key__pass"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <span class="how-phone__btn"><span>Подписать</span></span>
+                <span class="how-ok"><svg class="icon"><use href="#i-check"></use></svg></span>
+              </div>
+            </div>
+          </div></div>
+        </div>
+        <figcaption class="how-media__caption">
+          <span class="how-media__live"><i aria-hidden="true"></i>Демонстрация интерфейса DocSign</span>
+          <span class="how-media__meta how-media__meta--loop"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>15 секунд · зациклено</span>
+          <span class="how-media__meta how-media__meta--scroll">Прокручивайте страницу или нажмите на шаг</span>
+        </figcaption>
+      </figure>
+
+      <div class="how-steps">
+        <ol class="how-step-list">
+          <li class="how-step">
+            <span class="how-step__bar" aria-hidden="true"><i></i></span>
+            <span class="how-step__num" aria-hidden="true">01</span>
+            <div class="how-step__body">
+              <h3><button type="button" class="how-step__go" data-how-step="1">Загрузите PDF</button></h3>
+              <p>документ автоматически подготовится к подписанию</p>
+            </div>
+          </li>
+          <li class="how-step">
+            <span class="how-step__bar" aria-hidden="true"><i></i></span>
+            <span class="how-step__num" aria-hidden="true">02</span>
+            <div class="how-step__body">
+              <h3><button type="button" class="how-step__go" data-how-step="2">Добавьте участников</button></h3>
+              <p>пригласите до 4 участников</p>
+            </div>
+          </li>
+          <li class="how-step">
+            <span class="how-step__bar" aria-hidden="true"><i></i></span>
+            <span class="how-step__num" aria-hidden="true">03</span>
+            <div class="how-step__body">
+              <h3><button type="button" class="how-step__go" data-how-step="3">Подпишите онлайн</button></h3>
+              <p>используйте ЭЦП или eGov Mobile</p>
+            </div>
+          </li>
+        </ol>
+        <p class="how-note">
+          <span class="how-step__bar" aria-hidden="true"><i></i></span>
+          <span class="how-note__icon" aria-hidden="true"><svg class="icon"><use href="#i-cloud"></use></svg></span>
+          <span>Готовый документ автоматически сохраняется в вашем аккаунте</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     ADVANTAGES
+     ====================================================================== -->
+<section class="section advantages" id="advantages" data-spy aria-labelledby="advantages-title">
+  <div class="container">
+    <div class="section-head adv-head">
+      <div class="section-head__main">
+        <span class="eyebrow" data-reveal>Преимущества</span>
+        <h2 class="section-title" id="advantages-title" data-rise>Почему выбирают <em>DocSign</em></h2>
+      </div>
+      <div class="section-head__aside" data-reveal>
+        <p class="lead">Современное решение для электронного подписания документов&nbsp;— от загрузки файла до готовой подписи за пару минут.</p>
+      </div>
+    </div>
+
+    <div class="adv-grid">
+      <article class="adv-card adv-card--security glow-card" data-reveal="own">
+        <div class="adv-scene" aria-hidden="true">
+          <svg class="guilloche" data-guilloche viewBox="-100 -100 200 200"></svg>
+          <span class="adv-seal"><img src="/static/assets/seal-3d.webp" width="384" height="384" alt="" loading="lazy" decoding="async"></span>
+          <span class="adv-cipher"><span class="adv-cipher__file"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg> Договор_поставки.pdf</span><span class="adv-cipher__code" data-cipher>9F 2C A7 41 E0 5B 8D 13</span><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg></span>
+        </div>
+        <div class="adv-card__body">
+          <div class="adv-card__top">
+            <span class="adv-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg></span>
+            <span class="adv-card__num">01</span>
+          </div>
+          <h3>Безопасность</h3>
+          <p>Данные передаются в зашифрованном виде, а документы подписываются через ЭЦП или eGov Mobile.</p>
+          <div class="adv-card__meta">
+            <span class="adv-chip"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg> Шифрование данных</span>
+            <span class="adv-chip"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> ЭЦП Казахстана</span>
+          </div>
+        </div>
+      </article>
+      <article class="adv-card adv-card--fast glow-card" data-reveal="own">
+        <div class="adv-scene" aria-hidden="true">
+          <svg class="dial" viewBox="0 0 400 400">
+            <circle class="dial__ticks" cx="200" cy="200" r="188" pathLength="180"/>
+            <circle class="dial__track" cx="200" cy="200" r="158" pathLength="300"/>
+            <circle class="dial__run" cx="200" cy="200" r="158" pathLength="300"/>
+            <g class="dial__hand"><circle cx="200" cy="42" r="13"/><circle cx="200" cy="42" r="5"/></g>
+          </svg>
+          <span class="dial__time" data-dial>3:00</span>
+          <span class="dial__stop dial__stop--1"><svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg></span><span class="dial__stop dial__stop--2"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg></span><span class="dial__stop dial__stop--3"><svg class="icon" aria-hidden="true"><use href="#i-pen"></use></svg></span>
+        </div>
+        <div class="adv-card__body">
+          <div class="adv-card__top">
+            <span class="adv-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-bolt"></use></svg></span>
+            <span class="adv-card__num">02</span>
+          </div>
+          <h3>Быстрое подписание</h3>
+          <p>Подпишите документ за 3 минуты с любого устройства.</p>
+          <div class="adv-card__meta">
+            <span class="adv-chip"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg> 3 минуты</span>
+            <span class="adv-chip"><svg class="icon" aria-hidden="true"><use href="#i-smartphone"></use></svg> Любое устройство</span>
+          </div>
+        </div>
+      </article>
+      <article class="adv-card adv-card--team glow-card" data-reveal="own">
+        <div class="adv-scene" aria-hidden="true">
+          <svg class="orbit" viewBox="0 0 520 300" preserveAspectRatio="none"><path d="M60 76C150 60 190 100 260 150M44 214C130 236 190 190 260 150M470 60C400 40 330 90 260 150M486 200C410 240 330 200 260 150M262 20C262 60 260 90 260 150"/></svg>
+          <span class="mini-doc mini-doc--team"><b></b><i></i><i></i><i></i><i></i><span class="mini-doc__signs"><svg class="ink " viewBox="0 0 92 36" aria-hidden="true"><path pathLength="1" d="M4 25C10 10 16 6 19 13s-4 17-8 15 5-15 13-15 6 14 13 11 8-13 15-13 5 10 12 8 9-5 14-9"/></svg><svg class="ink " viewBox="0 0 92 36" aria-hidden="true"><path pathLength="1" d="M4 20C12 4 20 4 18 16s-10 14-6 4 14-14 16-6-2 14 6 10 6-14 14-12 2 12 10 10 12-6 24-10"/></svg><svg class="ink " viewBox="0 0 92 36" aria-hidden="true"><path pathLength="1" d="M5 24C8 8 14 4 16 12s-6 16-9 12 10-18 18-16-4 18 4 16 10-16 18-14-2 14 8 12 12-4 22-8"/></svg><svg class="ink " viewBox="0 0 92 36" aria-hidden="true"><path pathLength="1" d="M4 18c6-12 14-12 13-2S8 30 10 20 26 6 28 14s-6 12 2 12 8-16 16-14 0 14 10 10 10-6 24-8"/></svg><svg class="ink " viewBox="0 0 92 36" aria-hidden="true"><path pathLength="1" d="M6 26C6 12 14 4 18 10s-8 18-10 14 12-16 18-12 0 14 8 10 8-12 14-10 4 10 12 6 8-4 18-8"/></svg></span></span><span class="mate mate--1 mate--you">Вы<em><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></em></span><span class="mate mate--2 ">А<em><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></em></span><span class="mate mate--3 ">Б<em><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></em></span><span class="mate mate--4 ">В<em><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></em></span><span class="mate mate--5 ">Г<em><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></em></span>
+        </div>
+        <div class="adv-card__body">
+          <div class="adv-card__top">
+            <span class="adv-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg></span>
+            <span class="adv-card__num">03</span>
+          </div>
+          <h3>До 5 участников</h3>
+          <p>Один документ могут подписать несколько человек.</p>
+          <div class="adv-card__meta">
+            <span class="adv-chip"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg> Общий документ</span>
+            <span class="adv-chip"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Коллективно</span>
+          </div>
+        </div>
+      </article>
+      <article class="adv-card adv-card--mobile glow-card" data-reveal="own">
+        <div class="adv-scene" aria-hidden="true">
+          <span class="adv-qr"><svg viewBox="0 0 84 84"><use href="#qr-mini"></use></svg><i></i></span>
+          <span class="phone"><span class="phone__screen">
+            <span class="phone__bar">eGov Mobile <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg></span>
+            <span class="mini-doc mini-doc--phone"><b></b><i></i><i></i><i></i><i></i><i></i><svg class="ink " viewBox="0 0 92 36" aria-hidden="true"><path pathLength="1" d="M4 25C10 10 16 6 19 13s-4 17-8 15 5-15 13-15 6 14 13 11 8-13 15-13 5 10 12 8 9-5 14-9"/></svg></span>
+            <span class="phone__finger"><svg class="icon" aria-hidden="true"><use href="#i-fingerprint"></use></svg></span>
+            <span class="phone__btn"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Подтвердить</span>
+          </span></span>
+        </div>
+        <div class="adv-card__body">
+          <div class="adv-card__top">
+            <span class="adv-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-smartphone"></use></svg></span>
+            <span class="adv-card__num">04</span>
+          </div>
+          <h3>Мобильная подпись</h3>
+          <p>Подписывайте документы прямо со смартфона.</p>
+          <div class="adv-card__meta">
+            <span class="adv-chip"><svg class="icon" aria-hidden="true"><use href="#i-qr"></use></svg> QR-подписание</span>
+            <span class="adv-chip"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg> eGov Mobile</span>
+          </div>
+        </div>
+      </article>
+      <article class="adv-card adv-card--cloud glow-card" data-reveal="own">
+        <div class="adv-scene" aria-hidden="true">
+          <span class="shelf"><span class="shelf__find"><svg class="icon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span data-typing>договор</span><i></i></span>
+            <span class="shelf__row"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg><span>Договор_поставки.pdf</span><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+            <span class="shelf__row shelf__row--off"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg><span>Акт_сверки.pdf</span><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+            <span class="shelf__row"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg><span>Договор_аренды.pdf</span><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+          </span>
+        </div>
+        <div class="adv-card__body">
+          <div class="adv-card__top">
+            <span class="adv-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-cloud"></use></svg></span>
+            <span class="adv-card__num">05</span>
+          </div>
+          <h3>Облачное хранение</h3>
+          <p>Все документы хранятся в облаке с возможностью быстрого поиска и доступа.</p>
+          <div class="adv-card__meta">
+            <span class="adv-chip"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg> Доступ 24/7</span>
+            <span class="adv-chip"><svg class="icon" aria-hidden="true"><use href="#i-folder"></use></svg> В одном месте</span>
+          </div>
+        </div>
+      </article>
+      <article class="adv-card adv-card--pdf glow-card" data-reveal="own">
+        <div class="adv-scene" aria-hidden="true">
+          <span class="pages"><span class="mini-doc page page--1"><b></b><i></i><i></i><i></i><i></i><i></i><i></i><small>PDF</small></span><span class="mini-doc page page--2"><b></b><i></i><i></i><i></i><i></i><i></i><i></i><small>PDF</small></span><span class="mini-doc page page--3"><b></b><i></i><i></i><i></i><i></i><i></i><i></i><small>PDF</small></span><span class="mini-doc page page--sign"><b></b><span class="mini-doc__signs"><svg class="ink " viewBox="0 0 92 36" aria-hidden="true"><path pathLength="1" d="M4 25C10 10 16 6 19 13s-4 17-8 15 5-15 13-15 6 14 13 11 8-13 15-13 5 10 12 8 9-5 14-9"/></svg><svg class="ink " viewBox="0 0 92 36" aria-hidden="true"><path pathLength="1" d="M4 20C12 4 20 4 18 16s-10 14-6 4 14-14 16-6-2 14 6 10 6-14 14-12 2 12 10 10 12-6 24-10"/></svg><svg class="ink " viewBox="0 0 92 36" aria-hidden="true"><path pathLength="1" d="M5 24C8 8 14 4 16 12s-6 16-9 12 10-18 18-16-4 18 4 16 10-16 18-14-2 14 8 12 12-4 22-8"/></svg></span><em>+</em></span></span>
+        </div>
+        <div class="adv-card__body">
+          <div class="adv-card__top">
+            <span class="adv-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg></span>
+            <span class="adv-card__num">06</span>
+          </div>
+          <h3>Поддержка PDF</h3>
+          <p>Работа с PDF-документами и автоматическое добавление страниц для подписи.</p>
+          <div class="adv-card__meta">
+            <span class="adv-chip"><svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg> Загрузка PDF</span>
+            <span class="adv-chip"><svg class="icon" aria-hidden="true"><use href="#i-pen"></use></svg> Страницы подписи</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     PLATFORM FEATURES (interactive tabs)
+     ====================================================================== -->
+<section class="section section--dark features" id="features" data-spy aria-labelledby="features-title">
+  <div class="flow flow--features" aria-hidden="true"><canvas class="flow__shade"></canvas><canvas class="flow__ribbon"></canvas></div>
+  <div class="container">
+    <div class="section-head features-head">
+      <div class="section-head__main">
+        <span class="eyebrow eyebrow--light" data-reveal>Возможности платформы</span>
+        <h2 class="section-title" id="features-title" data-rise>Всё для подписания&nbsp;— <em>в одном сервисе</em></h2>
+        <p class="lead" data-reveal>Выберите возможность, чтобы посмотреть, как она работает в DocSign.</p>
+      </div>
+    </div>
+
+    <div class="folder" data-reveal="own">
+      <div class="feature-tabs" role="tablist" aria-label="Возможности платформы" data-feature-tabs>
+        <button type="button" class="feature-tab is-active" id="ftab-1" role="tab" aria-selected="true" aria-controls="fpanel-1" tabindex="0">
+          <span class="feature-tab__icon"><svg class="icon" aria-hidden="true"><use href="#i-key"></use></svg></span>
+          <span class="feature-tab__body"><strong>ЭЦП и eGov Mobile</strong><small>Два способа подтвердить личность</small></span>
+        </button>
+        <button type="button" class="feature-tab" id="ftab-2" role="tab" aria-selected="false" aria-controls="fpanel-2" tabindex="-1">
+          <span class="feature-tab__icon"><svg class="icon" aria-hidden="true"><use href="#i-qr"></use></svg></span>
+          <span class="feature-tab__body"><strong>QR-подписание</strong><small>Подтверждение в приложении по QR</small></span>
+        </button>
+        <button type="button" class="feature-tab" id="ftab-3" role="tab" aria-selected="false" aria-controls="fpanel-3" tabindex="-1">
+          <span class="feature-tab__icon"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg></span>
+          <span class="feature-tab__body"><strong>Загрузка PDF</strong><small>Автоматическая разметка страниц</small></span>
+        </button>
+        <button type="button" class="feature-tab" id="ftab-4" role="tab" aria-selected="false" aria-controls="fpanel-4" tabindex="-1">
+          <span class="feature-tab__icon"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg></span>
+          <span class="feature-tab__body"><strong>Коллективное подписание</strong><small>До 5 участников в документе</small></span>
+        </button>
+        <button type="button" class="feature-tab" id="ftab-5" role="tab" aria-selected="false" aria-controls="fpanel-5" tabindex="-1">
+          <span class="feature-tab__icon"><svg class="icon" aria-hidden="true"><use href="#i-cloud"></use></svg></span>
+          <span class="feature-tab__body"><strong>Облачное хранение</strong><small>Доступ 24/7 с любого устройства</small></span>
+        </button>
+      </div>
+      <div class="folder__sheets">
+        <span class="folder__edge folder__edge--2" aria-hidden="true"></span><span class="folder__edge folder__edge--1" aria-hidden="true"></span>
+        <div class="feature-panels">
+          <article class="feature-panel is-active" id="fpanel-1" role="tabpanel" aria-labelledby="ftab-1" tabindex="0">
+            <div class="feature-visual fv-auth">
+              <div class="fv-rig">
+                <svg class="fv-wires" viewBox="0 0 760 540" aria-hidden="true"><path pathLength="1" d="M210 380C230 480 300 494 380 494"/><path pathLength="1" d="M566 470C520 510 450 494 380 494"/></svg>
+                <div class="fv-card fv-card--ecp">
+                  <span class="fv-card__label">ЭЦП</span>
+                  <span class="fv-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-key"></use></svg></span>
+                  <strong>NCALayer</strong>
+                  <small>Ключ ЭЦП</small>
+                  <span class="fv-pass" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                  <span class="fv-card__ok"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Защищено</span>
+                </div>
+                <div class="fv-card fv-card--egov fv-phone">
+                  <span class="fv-card__label">eGov Mobile</span>
+                  <div class="fv-code"><svg viewBox="0 0 84 84" aria-hidden="true"><use href="#qr-mini"></use></svg><span class="fv-scan" aria-hidden="true"></span></div>
+                  <strong>QR-вход</strong>
+                  <small>Подтверждение в приложении</small>
+                </div>
+                <span class="fv-chip fv-chip--mid"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg> Два способа входа</span>
+              </div>
+            </div>
+            <div class="feature-copy">
+              <span class="feature-kicker">01&nbsp;— Авторизация</span>
+              <h3>Входите привычным способом</h3>
+              <p>Используйте электронную цифровую подпись через NCALayer или отсканируйте QR-код в приложении eGov Mobile&nbsp;— выбирайте то, что удобно именно вам.</p>
+              <ul class="feature-list">
+                <li><span class="feature-list__check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span> ЭЦП-авторизация через NCALayer</li>
+                <li><span class="feature-list__check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span> QR-авторизация в eGov Mobile</li>
+                <li><span class="feature-list__check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span> Личный кабинет сразу после подтверждения</li>
+              </ul>
+              <p class="feature-tip"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg> Для входа по ЭЦП запустите NCALayer на компьютере&nbsp;— DocSign подключится к нему автоматически.</p>
+            </div>
+          </article>
+          <article class="feature-panel" id="fpanel-2" role="tabpanel" aria-labelledby="ftab-2" tabindex="0" hidden>
+            <div class="feature-visual fv-qr">
+              <div class="fv-rig">
+                <div class="fv-win fv-win--qr"><div class="fv-win__bar"><span><i><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></i>DocSign</span><span>Договор_поставки.pdf</span></div>
+                  <div class="fv-code fv-code--big"><svg viewBox="0 0 84 84" aria-hidden="true"><use href="#qr-mini"></use></svg></div>
+                </div>
+                <span class="fv-beam" aria-hidden="true"></span>
+                <div class="fv-phone fv-phone--scan">
+                  <div class="fv-phone__title">eGov Mobile</div>
+                  <div class="fv-code"><svg viewBox="0 0 84 84" aria-hidden="true"><use href="#qr-mini"></use></svg><span class="fv-scan" aria-hidden="true"></span></div>
+                  <div class="fv-phone__hint">Наведите камеру приложения на QR-код</div>
+                  <span class="fv-phone__pill"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Подтвердить</span>
+                </div>
+                <span class="fv-chip fv-chip--a"><svg class="icon" aria-hidden="true"><use href="#i-qr"></use></svg> QR-подписание</span>
+                <span class="fv-chip fv-chip--b"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg> Без пароля</span>
+              </div>
+            </div>
+            <div class="feature-copy">
+              <span class="feature-kicker">02&nbsp;— QR-подписание</span>
+              <h3>Подпись&nbsp;— одним сканированием</h3>
+              <p>Откройте приложение eGov Mobile, отсканируйте QR-код с экрана и подтвердите действие. Удобно, когда под рукой только смартфон.</p>
+              <ul class="feature-list">
+                <li><span class="feature-list__check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span> QR-код формируется при каждом открытии окна</li>
+                <li><span class="feature-list__check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span> Подтверждение в приложении eGov Mobile</li>
+                <li><span class="feature-list__check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span> Работает на смартфоне, планшете и компьютере</li>
+              </ul>
+              <p class="feature-tip"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg> Если QR-код не загрузился, нажмите «Повторить» в окне&nbsp;— запрос отправится заново.</p>
+            </div>
+          </article>
+          <article class="feature-panel" id="fpanel-3" role="tabpanel" aria-labelledby="ftab-3" tabindex="0" hidden>
+            <div class="feature-visual fv-pdf">
+              <div class="fv-rig">
+                <div class="fv-drop"><span class="fv-drop__icon"><svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg></span><span class="fv-drop__body"><strong>Файл загружен</strong><span class="fv-member__bar"><i></i></span></span><span class="fv-drop__ok"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span></div>
+                <div class="fv-pages" aria-hidden="true"><span class="mini-doc fv-page fv-page--1"><b></b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><small>PDF</small></span><span class="mini-doc fv-page fv-page--2"><b></b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><small>PDF</small></span><span class="mini-doc fv-page fv-page--3"><b></b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><small>PDF</small></span><span class="mini-doc fv-page fv-page--sign"><b></b><span class="mini-doc__signs"><svg class="ink " viewBox="0 0 92 36" aria-hidden="true"><path pathLength="1" d="M4 25C10 10 16 6 19 13s-4 17-8 15 5-15 13-15 6 14 13 11 8-13 15-13 5 10 12 8 9-5 14-9"/></svg><svg class="ink " viewBox="0 0 92 36" aria-hidden="true"><path pathLength="1" d="M4 20C12 4 20 4 18 16s-10 14-6 4 14-14 16-6-2 14 6 10 6-14 14-12 2 12 10 10 12-6 24-10"/></svg><svg class="ink " viewBox="0 0 92 36" aria-hidden="true"><path pathLength="1" d="M5 24C8 8 14 4 16 12s-6 16-9 12 10-18 18-16-4 18 4 16 10-16 18-14-2 14 8 12 12-4 22-8"/></svg><svg class="ink " viewBox="0 0 92 36" aria-hidden="true"><path pathLength="1" d="M4 18c6-12 14-12 13-2S8 30 10 20 26 6 28 14s-6 12 2 12 8-16 16-14 0 14 10 10 10-6 24-8"/></svg><svg class="ink " viewBox="0 0 92 36" aria-hidden="true"><path pathLength="1" d="M6 26C6 12 14 4 18 10s-8 18-10 14 12-16 18-12 0 14 8 10 8-12 14-10 4 10 12 6 8-4 18-8"/></svg></span></span></div>
+                <span class="fv-chip fv-chip--a"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg> Формат PDF</span>
+                <span class="fv-chip fv-chip--b"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Страницы подписи</span>
+              </div>
+            </div>
+            <div class="feature-copy">
+              <span class="feature-kicker">03&nbsp;— Работа с PDF</span>
+              <h3>Документы в формате PDF</h3>
+              <p>Загрузите PDF-файл, а DocSign автоматически добавит страницы для подписи. Готовый документ сохранится в облаке.</p>
+              <ul class="feature-list">
+                <li><span class="feature-list__check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span> Загрузка PDF-документов</li>
+                <li><span class="feature-list__check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span> Автоматическое добавление страниц подписи</li>
+                <li><span class="feature-list__check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span> Готовый файл сохраняется автоматически</li>
+              </ul>
+              <p class="feature-tip"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg> Подписывайте договоры, соглашения и другие документы в несколько кликов.</p>
+            </div>
+          </article>
+          <article class="feature-panel" id="fpanel-4" role="tabpanel" aria-labelledby="ftab-4" tabindex="0" hidden>
+            <div class="feature-visual fv-team">
+              <div class="fv-rig">
+                <div class="fv-win fv-team-board">
+                  <div class="fv-team-board__head">
+                    <strong>Участники документа</strong>
+                    <span class="fv-team-board__count">5 участников</span>
+                  </div>
+                  <div class="fv-team-list">
+                  <div class="fv-member fv-member--you fv-member--done">
+                    <span class="fv-member__avatar">Вы</span>
+                    <span class="fv-member__body"><strong>Инициатор</strong><span class="fv-member__bar"><i></i></span></span>
+                    <span class="fv-member__status"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+                  </div>
+                  <div class="fv-member fv-member--done">
+                    <span class="fv-member__avatar">А</span>
+                    <span class="fv-member__body"><strong>Участник 1</strong><span class="fv-member__bar"><i></i></span></span>
+                    <span class="fv-member__status"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+                  </div>
+                  <div class="fv-member fv-member--done">
+                    <span class="fv-member__avatar">Б</span>
+                    <span class="fv-member__body"><strong>Участник 2</strong><span class="fv-member__bar"><i></i></span></span>
+                    <span class="fv-member__status"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+                  </div>
+                  <div class="fv-member fv-member--wait">
+                    <span class="fv-member__avatar">В</span>
+                    <span class="fv-member__body"><strong>Участник 3</strong><span class="fv-member__bar"><i></i></span></span>
+                    <span class="fv-member__status"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg></span>
+                  </div>
+                  </div>
+                </div>
+                <span class="mini-doc fv-contract" aria-hidden="true"><b></b><i></i><i></i><i></i><i></i><i></i><span class="mini-doc__signs"><svg class="ink " viewBox="0 0 92 36" aria-hidden="true"><path pathLength="1" d="M4 25C10 10 16 6 19 13s-4 17-8 15 5-15 13-15 6 14 13 11 8-13 15-13 5 10 12 8 9-5 14-9"/></svg><svg class="ink " viewBox="0 0 92 36" aria-hidden="true"><path pathLength="1" d="M4 20C12 4 20 4 18 16s-10 14-6 4 14-14 16-6-2 14 6 10 6-14 14-12 2 12 10 10 12-6 24-10"/></svg><svg class="ink " viewBox="0 0 92 36" aria-hidden="true"><path pathLength="1" d="M5 24C8 8 14 4 16 12s-6 16-9 12 10-18 18-16-4 18 4 16 10-16 18-14-2 14 8 12 12-4 22-8"/></svg><svg class="ink " viewBox="0 0 92 36" aria-hidden="true"><path pathLength="1" d="M4 18c6-12 14-12 13-2S8 30 10 20 26 6 28 14s-6 12 2 12 8-16 16-14 0 14 10 10 10-6 24-8"/></svg></span></span>
+                <span class="fv-chip fv-chip--a"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg> До 5 участников</span>
+                <span class="fv-chip fv-chip--b"><svg class="icon" aria-hidden="true"><use href="#i-pen"></use></svg> Коллективное подписание</span>
+              </div>
+            </div>
+            <div class="feature-copy">
+              <span class="feature-kicker">04&nbsp;— Командная работа</span>
+              <h3>До пяти участников в одном документе</h3>
+              <p>Пригласите к подписанию до четырёх участников: каждый сможет поставить подпись со своей стороны, а документ останется в вашем личном кабинете.</p>
+              <ul class="feature-list">
+                <li><span class="feature-list__check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span> До 5 участников, включая инициатора</li>
+                <li><span class="feature-list__check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span> Коллективное подписание документа</li>
+                <li><span class="feature-list__check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span> Удобно для договоров и согласований</li>
+              </ul>
+              <p class="feature-tip"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg> Инициатор тоже участвует в подписании и занимает одно из пяти мест.</p>
+            </div>
+          </article>
+          <article class="feature-panel" id="fpanel-5" role="tabpanel" aria-labelledby="ftab-5" tabindex="0" hidden>
+            <div class="feature-visual fv-cloud">
+              <div class="fv-rig">
+                <div class="fv-win fv-library" aria-hidden="true"><div class="fv-win__bar"><span><i><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></i>DocSign</span><span>Мои документы</span></div>
+                  <div class="fv-library__list">
+                    <span class="fv-file"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg><b>Договор_поставки.pdf</b><em>Подписан</em></span>
+                    <span class="fv-file"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg><b>Акт_сверки.pdf</b><em>Подписан</em></span>
+                    <span class="fv-file"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg><b>Договор_аренды.pdf</b><em>Подписан</em></span>
+                    <span class="fv-file"><svg class="icon" aria-hidden="true"><use href="#i-folder"></use></svg><b>Соглашение.pdf</b><em class="is-wait">Ожидает</em></span>
+                  </div>
+                </div>
+                <div class="fv-phone fv-phone--files" aria-hidden="true">
+                  <div class="fv-phone__title">DocSign</div>
+                  <span class="fv-cloud-main"><svg class="icon" aria-hidden="true"><use href="#i-cloud"></use></svg></span>
+                  <span class="fv-file"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg><b>Договор_поставки</b></span>
+                  <span class="fv-file"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg><b>Акт_сверки</b></span>
+                  <span class="fv-file"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg><b>Договор_аренды</b></span>
+                </div>
+                <span class="fv-chip fv-chip--a"><svg class="icon" aria-hidden="true"><use href="#i-cloud"></use></svg> Доступ 24/7</span>
+              </div>
+            </div>
+            <div class="feature-copy">
+              <span class="feature-kicker">05&nbsp;— Облачное хранилище</span>
+              <h3>Все документы в одном месте</h3>
+              <p>Документы хранятся в облаке и доступны в личном кабинете 24/7&nbsp;— с компьютера, планшета или смартфона.</p>
+              <ul class="feature-list">
+                <li><span class="feature-list__check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span> Облачное хранение документов</li>
+                <li><span class="feature-list__check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span> Быстрый поиск и доступ 24/7</li>
+                <li><span class="feature-list__check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span> Доступ только после авторизации</li>
+              </ul>
+              <p class="feature-tip"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg> Войдите в личный кабинет, чтобы работать с документами с любого устройства.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+    <p class="feature-tabs__note" data-reveal><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg> <span>Все возможности уже включены в платформу. Выберите удобный способ входа при первом запуске.</span></p>
+  </div>
+</section>
+
+<!-- ======================================================================
+     SECURITY
+     ====================================================================== -->
+<section class="section section--dark security" id="security" data-spy aria-labelledby="security-title">
+  <span class="security__beam" aria-hidden="true"></span>
+  <svg class="guilloche security__guilloche" data-guilloche viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+  <div class="container">
+    <div class="security-copy">
+      <span class="eyebrow eyebrow--light" data-reveal>Безопасность ЭП</span>
+      <h2 class="section-title" id="security-title" data-rise>Ваша подпись. <br><em>Ваши правила.</em></h2>
+      <p class="lead" data-reveal>DocSign создан для безопасной работы с документами: подтверждайте личность через ЭЦП или eGov Mobile, а мы позаботимся о защите данных на каждом этапе.</p>
+    </div>
+
+    <div class="security-scene">
+      <ul class="security-points" role="list">
+        <li class="security-point" data-reveal>
+          <span class="security-point__icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg></span>
+          <div>
+            <strong>Подпись через ЭЦП Казахстана</strong>
+            <p>Для входа и подписания нужен ваш ключ ЭЦП или приложение eGov Mobile.</p>
+          </div>
+        </li>
+        <li class="security-point" data-reveal>
+          <span class="security-point__icon"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg></span>
+          <div>
+            <strong>Шифрование данных</strong>
+            <p>Документы и подписи передаются и хранятся в защищённом виде.</p>
+          </div>
+        </li>
+        <li class="security-point" data-reveal>
+          <span class="security-point__icon"><svg class="icon" aria-hidden="true"><use href="#i-key"></use></svg></span>
+          <div>
+            <strong>Два защищённых способа входа</strong>
+            <p>Личная ЭЦП через NCALayer или подтверждение в eGov Mobile.</p>
+          </div>
+        </li>
+        <li class="security-point" data-reveal>
+          <span class="security-point__icon"><svg class="icon" aria-hidden="true"><use href="#i-cloud"></use></svg></span>
+          <div>
+            <strong>Документы под контролем</strong>
+            <p>Доступ к облачному хранилищу открывается только после авторизации.</p>
+          </div>
+        </li>
+      </ul>
+
+      <div class="security-visual" data-reveal="own">
+        <div class="vault" role="img" aria-label="Стеклянный щит с подписанным документом внутри — символ защиты документов">
+          <span class="vault__halo"></span>
+          <span class="vault__floor"></span>
+          <div class="vault__turn">
+            <img class="vault__layer vault__layer--back" src="/static/assets/shield-back.webp" width="860" height="860" alt="" loading="lazy" decoding="async">
+            <span class="vault__layer vault__doc"><span class="mini-doc"><b></b><i></i><i></i><i></i><i></i><i></i><i></i><svg class="ink " viewBox="0 0 92 36" aria-hidden="true"><path pathLength="1" d="M4 25C10 10 16 6 19 13s-4 17-8 15 5-15 13-15 6 14 13 11 8-13 15-13 5 10 12 8 9-5 14-9"/></svg><span class="vault__seal"><img src="/static/assets/seal-3d.webp" width="384" height="384" alt="" loading="lazy" decoding="async"></span></span></span>
+            <img class="vault__layer vault__layer--frame" src="/static/assets/shield-frame.webp" width="860" height="860" alt="" loading="lazy" decoding="async">
+            <img class="vault__layer vault__layer--glass" src="/static/assets/shield-glass.webp" width="860" height="860" alt="" loading="lazy" decoding="async">
+            <span class="vault__layer vault__glint"></span>
+          </div>
+        </div>
+        <span class="vault-pill vault-pill--1"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg> Шифрование</span>
+        <span class="vault-pill vault-pill--2"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Подпись проверена</span>
+        <span class="vault-pill vault-pill--3"><svg class="icon" aria-hidden="true"><use href="#i-cloud"></use></svg> Облачное хранение</span>
+      </div>
+    </div>
+
+    <span class="security-note" data-reveal>
+      <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>
+      Ваши данные под надёжной защитой
+    </span>
+  </div>
+</section>
+
+<!-- ======================================================================
+     PRICING
+     ====================================================================== -->
+<section class="section pricing" id="pricing" data-spy aria-labelledby="pricing-title">
+  <span class="pricing__light" aria-hidden="true"></span>
+  <div class="flow flow--pricing" aria-hidden="true"><canvas class="flow__shade"></canvas><canvas class="flow__ribbon"></canvas></div>
+  <div class="container">
+    <div class="section-head section-head--center">
+      <div class="section-head__main">
+        <span class="eyebrow" data-reveal>Тарифы</span>
+        <h2 class="section-title" id="pricing-title" data-rise>Выберите <em>свой тариф</em></h2>
+        <p class="lead" data-reveal>Три тарифа для разных задач: от первых личных документов до безлимитного документооборота.</p>
+      </div>
+    </div>
+
+    <div class="plans" data-plans>
+      <article class="plan glow-card" data-reveal="own">
+        <span class="plan__stack" aria-hidden="true"><span class="plan__pile" style="--n:3"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i></span></span>
+        <div class="plan__head">
+          <div>
+            <span class="plan__name">Базовый</span>
+            <p class="plan__desc">Для личных документов и первых подписей</p>
+          </div>
+        </div>
+        <div class="plan__price">
+          <span class="plan__amount">1 990</span><span class="plan__cur">₸</span><span class="plan__per">в месяц</span>
+        </div>
+        <div class="plan__limit"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg> 10 документов</div>
+        <ul class="plan__list">
+          <li><span class="plan__check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span> ЭЦП подпись</li>
+          <li class="is-soon"><span class="plan__check"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg></span> Базовые шаблоны <span class="plan__soon">скоро</span></li>
+          <li><span class="plan__check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span> Уведомления по почте</li>
+        </ul>
+        <button type="button" class="btn btn--primary plan__btn" data-plan="Basic">
+          Выбрать тариф
+          <span class="btn__arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+        </button>
+      </article>
+
+      <article class="plan plan--featured glow-card" data-reveal="own">
+        <span class="plan__stack" aria-hidden="true"><span class="plan__pile" style="--n:8"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i></span></span>
+        <span class="plan__glow" aria-hidden="true"></span>
+        <div class="plan__head">
+          <div>
+            <span class="plan__name">Стандарт</span>
+            <p class="plan__desc">Для активной работы с документами</p>
+          </div>
+          <span class="plan__badge">Популярный</span>
+        </div>
+        <div class="plan__price">
+          <span class="plan__amount">3 990</span><span class="plan__cur">₸</span><span class="plan__per">в месяц</span>
+        </div>
+        <div class="plan__limit"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg> 50 документов</div>
+        <ul class="plan__list">
+          <li><span class="plan__check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span> ЭЦП подпись</li>
+          <li class="is-soon"><span class="plan__check"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg></span> Расширенные шаблоны <span class="plan__soon">скоро</span></li>
+          <li><span class="plan__check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span> Уведомления по почте</li>
+        </ul>
+        <button type="button" class="btn btn--light plan__btn" data-plan="Standart">
+          Выбрать тариф
+          <span class="btn__arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+        </button>
+      </article>
+
+      <article class="plan glow-card" data-reveal="own">
+        <span class="plan__stack" aria-hidden="true"><span class="plan__pile" style="--n:15"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i></span></span>
+        <div class="plan__head">
+          <div>
+            <span class="plan__name">Премиум</span>
+            <p class="plan__desc">Для команд и безлимитного документооборота</p>
+          </div>
+        </div>
+        <div class="plan__price">
+          <span class="plan__amount">7 990</span><span class="plan__cur">₸</span><span class="plan__per">в месяц</span>
+        </div>
+        <div class="plan__limit"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg> Безлимитные документы</div>
+        <ul class="plan__list">
+          <li><span class="plan__check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span> ЭЦП подпись</li>
+          <li class="is-soon"><span class="plan__check"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg></span> Премиум шаблоны <span class="plan__soon">скоро</span></li>
+          <li><span class="plan__check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span> Уведомления по почте</li>
+        </ul>
+        <button type="button" class="btn btn--primary plan__btn" data-plan="Premium">
+          Выбрать тариф
+          <span class="btn__arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+        </button>
+      </article>
+    </div>
+
+    <div class="pricing-note" data-reveal>
+      <span><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg> Оплата через Kaspi.kz</span>
+      <span><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg> Для выбора тарифа войдите в аккаунт</span>
+      <a class="link-arrow" href="/tariffs">Все тарифы <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     FAQ
+     ====================================================================== -->
+<section class="section faq" id="faq" data-spy aria-labelledby="faq-title">
+  <div class="container">
+    <div class="faq-layout">
+      <div class="faq-mark" aria-hidden="true"><div class="flow flow--faq" aria-hidden="true"><canvas class="flow__shade"></canvas><canvas class="flow__ribbon"></canvas></div><span class="faq-mark__dot"><img src="/static/assets/seal-3d.webp" width="384" height="384" alt="" loading="lazy" decoding="async"></span></div>
+      <div class="faq-intro">
+        <span class="eyebrow" data-reveal>Вопросы и ответы</span>
+        <h2 class="section-title" id="faq-title" data-rise>Частые <em>вопросы</em></h2>
+        <p class="lead" data-reveal>Собрали главное о DocSign, электронной подписи и тарифах&nbsp;— коротко и по делу.</p>
+
+        <div class="faq-card" data-reveal>
+          <span class="faq-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-key"></use></svg></span>
+          <div>
+            <strong>Готовы попробовать?</strong>
+            <p>Войдите удобным способом&nbsp;— через ЭЦП или eGov Mobile.</p>
+          </div>
+          <button type="button" class="link-arrow" data-bs-toggle="modal" data-bs-target="#authModal">Войти <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+        </div>
+      </div>
+
+      <div class="faq-list" data-stagger>
+        <div class="faq-item" data-reveal data-open>
+          <button type="button" class="faq-q" aria-expanded="true" aria-controls="faq-a-1" id="faq-q-1">
+            <span>Что такое DocSign.kz?</span>
+            <span class="faq-q__icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-a" id="faq-a-1" role="region" aria-labelledby="faq-q-1">
+            <div class="faq-a__inner">
+              <p><strong>DocSign.kz</strong>&nbsp;— сервис электронной подписи для физических и юридических лиц. Он позволяет загружать PDF-документы, добавлять участников и подписывать их онлайн с помощью ЭЦП или eGov Mobile.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" data-reveal>
+          <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a-2" id="faq-q-2">
+            <span>Как войти в DocSign?</span>
+            <span class="faq-q__icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-a" id="faq-a-2" role="region" aria-labelledby="faq-q-2">
+            <div class="faq-a__inner">
+              <p>Доступны два способа: по электронной цифровой подписи через NCALayer на компьютере или по QR-коду в приложении <strong>eGov Mobile</strong>. Выберите удобный вариант в окне входа.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" data-reveal>
+          <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a-3" id="faq-q-3">
+            <span>Как подписать документ?</span>
+            <span class="faq-q__icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-a" id="faq-a-3" role="region" aria-labelledby="faq-q-3">
+            <div class="faq-a__inner">
+              <p>Загрузите PDF-файл, при необходимости добавьте участников и подтвердите подпись с помощью ЭЦП или eGov Mobile. Готовый документ сохранится автоматически.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" data-reveal>
+          <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a-4" id="faq-q-4">
+            <span>Можно ли подписать один документ нескольким участникам?</span>
+            <span class="faq-q__icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-a" id="faq-a-4" role="region" aria-labelledby="faq-q-4">
+            <div class="faq-a__inner">
+              <p>Да. Один документ могут подписать <strong>до пяти участников</strong>, включая инициатора: пригласите до четырёх человек, и каждый поставит подпись со своей стороны.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" data-reveal>
+          <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a-5" id="faq-q-5">
+            <span>Где хранятся документы?</span>
+            <span class="faq-q__icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-a" id="faq-a-5" role="region" aria-labelledby="faq-q-5">
+            <div class="faq-a__inner">
+              <p>Документы хранятся в облачном сервисе и доступны в личном кабинете 24/7. Для доступа к ним необходимо войти в аккаунт.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" data-reveal>
+          <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a-6" id="faq-q-6">
+            <span>Сколько стоит DocSign?</span>
+            <span class="faq-q__icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-a" id="faq-a-6" role="region" aria-labelledby="faq-q-6">
+            <div class="faq-a__inner">
+              <p>Базовый тариф&nbsp;— <strong>1 990 ₸</strong> в месяц (10 документов), Стандарт&nbsp;— <strong>3 990 ₸</strong> (50 документов), Премиум&nbsp;— <strong>7 990 ₸</strong> (безлимитные документы). Во все тарифы входят ЭЦП подпись и уведомления по почте. Шаблоны появятся позже&nbsp;— они отмечены как «скоро».</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     FINAL CTA
+     ====================================================================== -->
+<section class="section cta-final on-dark" aria-labelledby="cta-title">
+  <div class="flow flow--final" aria-hidden="true"><canvas class="flow__shade"></canvas><canvas class="flow__ribbon"></canvas></div>
+  <div class="container">
+    <div class="cta-scene">
+      <div class="cta-copy">
+        <span class="eyebrow eyebrow--light" data-reveal>DocSign.kz</span>
+        <h2 class="cta-title" id="cta-title" data-rise>Готовы подписывать <em>онлайн?</em></h2>
+        <p class="lead" data-reveal>Присоединяйтесь к пользователям, которые уже оценили удобство электронной подписи. Вход через ЭЦП или eGov Mobile занимает меньше минуты.</p>
+        <div class="cta-actions" data-reveal>
+        <button type="button" class="btn btn--light btn--lg" data-bs-toggle="modal" data-bs-target="#authModal" aria-haspopup="dialog">
+          Войти и подписать
+          <span class="btn__arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+        </button>
+        <a class="btn btn--glass btn--lg" href="#pricing">Выбрать тариф</a>
+      </div>
+        <ul class="cta-points" data-reveal aria-label="Ключевые возможности DocSign">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> ЭЦП и eGov Mobile</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> PDF-документы</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> До 5 участников</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Облачное хранение</li>
+      </ul>
+      </div>
+      <button type="button" class="cta-seal" data-cta-seal aria-label="Поставить печать ещё раз"><span><img src="/static/assets/seal-3d.webp" width="384" height="384" alt="" loading="lazy" decoding="async"></span><i></i></button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ======================================================================
+     FOOTER
+     ====================================================================== -->
+<footer class="site-footer on-dark">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand--light" href="/" aria-label="DocSign — на главную">
+          <svg class="brand__mark" viewBox="0 0 48 42" aria-hidden="true">
+            <defs>
+              <linearGradient id="bmFA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8770ec"/><stop offset="1" stop-color="#4321b7"/></linearGradient>
+              <linearGradient id="bmFB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ede8fb"/><stop offset="1" stop-color="#a393f2"/></linearGradient>
+            </defs>
+            <path d="M4 30C4 17 13 7 27 4c-5 6-8 13-9 22-5 3-10 4-14 4Z" fill="url(#bmFA)"/>
+            <path d="M16 37c1-11 9-22 27-30-6 8-10 18-11 29-6 2-11 3-16 1Z" fill="url(#bmFB)"/>
+          </svg>
+          <span class="brand__word">DOCSIGN</span>
+        </a>
+        <p>DocSign.kz&nbsp;— сервис электронной подписи для физических и юридических лиц. Подписывайте документы онлайн с помощью ЭЦП или eGov Mobile, не выходя из дома.</p>
+        <div class="footer-badges">
+          <span class="footer-badge"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg> ЭЦП и eGov Mobile</span>
+          <span class="footer-badge"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg> Шифрование данных</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3>Навигация</h3>
+        <ul>
+          <li><a href="#advantages">Преимущества</a></li>
+          <li><a href="#how">Как это работает</a></li>
+          <li><a href="#features">Возможности платформы</a></li>
+          <li><a href="#security">Безопасность ЭП</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Продукт</h3>
+        <ul>
+          <li><a href="#features">ЭЦП и eGov Mobile</a></li>
+          <li><a href="#features">QR-подписание</a></li>
+          <li><a href="#features">Загрузка PDF</a></li>
+          <li><a href="#features">Коллективное подписание</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Доступ</h3>
+        <ul>
+          <li><a href="#pricing">Тарифы</a></li>
+          <li><a href="/tariffs">Оплата и активация</a></li>
+          <li><button type="button" data-bs-toggle="modal" data-bs-target="#authModal">Войти с помощью ЭЦП</button></li>
+          <li><button type="button" data-open-egov>Войти через eGov Mobile</button></li>
+          <li><a href="#faq">Вопросы и ответы</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2024–<span data-year>2026</span> DocSign. Все права защищены.</span>
+      <div class="footer-bottom__right">
+        <span>Электронная подпись документов онлайн</span>
+        <a class="to-top" href="#top">Наверх <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-mark" aria-hidden="true"><span>DocSign</span></div>
+</footer>
+
+<!-- ======================================================================
+     AUTH MODAL (ECP → NCALayer, eGov Mobile → QR modal)
+     ====================================================================== -->
+<div class="modal fade auth-modal" id="authModal" tabindex="-1" aria-labelledby="authModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow">Вход в DocSign</span>
+          <h2 class="modal-title" id="authModalLabel">Выберите способ входа</h2>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+      </div>
+      <div class="modal-body">
+        <p class="auth-intro">Авторизуйтесь с помощью электронной цифровой подписи или приложения eGov Mobile. После подтверждения откроется личный кабинет.</p>
+        <div class="auth-options">
+          <button type="button" class="auth-option" id="ecp-login" data-auth="ecp">
+            <span class="auth-option__icon"><svg class="icon" aria-hidden="true"><use href="#i-key"></use></svg></span>
+            <span class="auth-option-text">
+              <strong>Войти с помощью ЭЦП</strong>
+              <small>Через NCALayer на вашем компьютере</small>
+            </span>
+            <span class="auth-option__arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+          </button>
+          <button type="button" class="auth-option auth-option--alt" id="egov-login" data-auth="egov" data-open-egov>
+            <span class="auth-option__icon"><svg class="icon" aria-hidden="true"><use href="#i-qr"></use></svg></span>
+            <span class="auth-option-text">
+              <strong>Войти через eGov Mobile</strong>
+              <small>Отсканируйте QR-код в приложении</small>
+            </span>
+            <span class="auth-option__arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+          </button>
+        </div>
+        <p class="auth-status" id="auth-status" role="status" aria-live="polite"></p>
+        <p class="auth-footnote">
+          <svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>
+          Безопасный вход. Данные передаются по защищённому соединению.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================================
+     eGov Mobile QR MODAL
+     ====================================================================== -->
+<div class="modal fade" id="egovSignModal" tabindex="-1" aria-labelledby="egovSignModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow">eGov Mobile</span>
+          <h2 class="modal-title" id="egovSignModalLabel">Подписание через eGov Mobile</h2>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+      </div>
+      <div class="modal-body">
+        <ol class="egov-steps">
+          <li><span>1</span> Откройте eGov Mobile</li>
+          <li><span>2</span> Отсканируйте QR-код</li>
+          <li><span>3</span> Подтвердите вход</li>
+        </ol>
+        <ol class="egov-steps egov-steps--phone">
+          <li><span>1</span> Нажмите кнопку</li>
+          <li><span>2</span> Подтвердите в eGov Mobile</li>
+          <li><span>3</span> Вернитесь в браузер</li>
+        </ol>
+        <div class="egov-app">
+          <a class="btn btn--primary btn--lg btn--block egov-app__btn" data-egov-app target="_blank" rel="noopener" aria-disabled="true">
+            <svg class="icon" aria-hidden="true"><use href="#i-smartphone"></use></svg>Открыть eGov Mobile
+          </a>
+          <div class="egov-app__help">
+            <strong>Приложение не открылось?</strong>
+            <p>Если DocSign открыт внутри мессенджера или соцсети, откройте сайт в Safari или Chrome. Если приложения нет, установите его и нажмите кнопку ещё раз.</p>
+            <a class="egov-app__store" data-store="ios" href="https://apps.apple.com/kz/app/egov-mobile/id1476128386" target="_blank" rel="noopener">eGov Mobile в App Store</a>
+            <a class="egov-app__store" data-store="android" href="https://play.google.com/store/apps/details?id=kz.mobile.mgov" target="_blank" rel="noopener">eGov Mobile в Google Play</a>
+            <button type="button" class="btn btn--ghost btn--sm btn--block" data-egov-qr-toggle aria-expanded="false" aria-controls="egov-qr-layout">Показать QR для другого устройства</button>
+          </div>
+        </div>
+        <div class="egov-qr-layout" id="egov-qr-layout">
+          <div class="egov-qr-card">
+            <div id="egov-qr-container" style="min-height:220px"></div>
+          </div>
+          <div class="egov-qr-info">
+            <strong>Отсканируйте QR-код через приложение eGov Mobile</strong>
+            <p>и подпишите для авторизации.</p>
+            <p>После подтверждения в приложении откроется личный кабинет DocSign.</p>
+            <span class="egov-brand-chip"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg> Защищённое подтверждение</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn--ghost" data-bs-dismiss="modal">Закрыть</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================================
+     SCRIPTS (local, no external CDN)
+     ====================================================================== -->
+<script src="/static/vendor/bootstrap.bundle.min.js"></script>
+<script src="/static/vendor/gsap.min.js"></script>
+<script src="/static/vendor/ScrollTrigger.min.js"></script>
+<script src="/static/vendor/qrcodejs.min.js"></script>
+<script src="/static/vendor/qrcode-generator.min.js"></script>
+<script src="/static/js/tariff_payment.js"></script>
+<script src="/static/js/site.js"></script>
+<script src="/static/js/scene-kit.js"></script>
+<script src="/static/js/hero-scene.js"></script>
+<script src="/static/js/how-scene.js"></script>
+<script src="/static/js/sections-scene.js"></script>
+<script type="module" src="/static/js/main.js"></script>
+<script type="module" src="/static/js/egovmobile_auth.js"></script>
+</body>
+</html>

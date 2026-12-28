@@ -1,0 +1,572 @@
+{
+  "date": "2026-12-28T11:26:30.034Z",
+  "passed": 113,
+  "total": 113,
+  "results": [
+    {
+      "name": "title mentions DocSign",
+      "ok": true,
+      "detail": "DocSign — электронная подпись документов онлайн в Казахстане"
+    },
+    {
+      "name": "lang=ru",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "all 7 anchored sections present",
+      "ok": true,
+      "detail": "[{\"id\":\"hero\",\"present\":true},{\"id\":\"advantages\",\"present\":true},{\"id\":\"how\",\"present\":true},{\"id\":\"features\",\"present\":true},{\"id\":\"security\",\"present\":true},{\"id\":\"pricing\",\"present\":true},{\"id\":\"faq\",\"present\":true}]"
+    },
+    {
+      "name": "header, footer, final CTA present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no duplicate ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "all in-page anchors resolve",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hero h1 exact required copy",
+      "ok": true,
+      "detail": "Подписывайте документы. Не выходя из дома."
+    },
+    {
+      "name": "hero CTA \"Войти и подписать\"",
+      "ok": true,
+      "detail": "Войти и подписать"
+    },
+    {
+      "name": "hero link \"Как это работает\"",
+      "ok": true,
+      "detail": "Как это работает"
+    },
+    {
+      "name": "hero reliability block mentions Kazakhstan",
+      "ok": true,
+      "detail": "Надёжная электронная подпись в Казахстане"
+    },
+    {
+      "name": "3 hero glass benefit cards",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "unique auth/egov/modal ids",
+      "ok": true,
+      "detail": "{\"ecp\":1,\"egov\":1,\"qr\":1,\"status\":1,\"authModal\":1,\"egovModal\":1,\"navToggle\":1,\"mobileNav\":1}"
+    },
+    {
+      "name": "5 feature tabs & 5 panels",
+      "ok": true,
+      "detail": "5/5"
+    },
+    {
+      "name": "tab initial state correct",
+      "ok": true,
+      "detail": "[{\"id\":\"fpanel-1\",\"hidden\":false},{\"id\":\"fpanel-2\",\"hidden\":true},{\"id\":\"fpanel-3\",\"hidden\":true},{\"id\":\"fpanel-4\",\"hidden\":true},{\"id\":\"fpanel-5\",\"hidden\":true}]"
+    },
+    {
+      "name": "pricing plans data-plan Basic/Standart/Premium",
+      "ok": true,
+      "detail": "Basic,Standart,Premium"
+    },
+    {
+      "name": "no horizontal overflow @1440",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "local fonts loaded (Manrope+Cormorant)",
+      "ok": true,
+      "detail": "Playfair Display 500 normal | Playfair Display 500 italic | Onest 400 800 normal"
+    },
+    {
+      "name": "vendor libs available",
+      "ok": true,
+      "detail": "{\"gsap\":true,\"st\":true,\"bs\":true,\"qrcodejs\":\"function\",\"qrcodegen\":\"function\"}"
+    },
+    {
+      "name": "no root-prefixed SVG icon refs on home",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "all [data-reveal] visible after scroll",
+      "ok": true,
+      "detail": "0 hidden: "
+    },
+    {
+      "name": "signature stroke drawn",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "scroll progress bar advanced",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "FAQ first item open by default",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "FAQ Q2 opens on click",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "FAQ Q1 closes (single-open)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "FAQ Q2 answer has height",
+      "ok": true,
+      "detail": "129"
+    },
+    {
+      "name": "FAQ Q2 collapses on second click",
+      "ok": true,
+      "detail": "0.0625"
+    },
+    {
+      "name": "click tab 2 selects panel 2 only",
+      "ok": true,
+      "detail": "{\"sel\":[\"false\",\"true\",\"false\",\"false\",\"false\"],\"hidden\":[true,false,true,true,true]}"
+    },
+    {
+      "name": "ArrowRight moves to tab 3 + focuses it",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "End moves to tab 5",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Home moves to tab 1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ArrowUp wraps to tab 5",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "header \"Войти\" opens #authModal",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ECP without NCALayer shows error state",
+      "ok": true,
+      "detail": "Не удалось войти через ЭЦП. Проверьте, что NCALayer запущен, и попробуйте снова."
+    },
+    {
+      "name": "error message is user-friendly Russian",
+      "ok": true,
+      "detail": "Не удалось войти через ЭЦП. Проверьте, что NCALayer запущен, и попробуйте снова."
+    },
+    {
+      "name": "ECP button restored after failure",
+      "ok": true,
+      "detail": "Войти с помощью ЭЦП Через NCALayer на вашем компьютере"
+    },
+    {
+      "name": "error toast displayed",
+      "ok": true,
+      "detail": "Не удалось войти через ЭЦП. Проверьте, что NCALayer запущен, и попробуйте снова.×"
+    },
+    {
+      "name": "auth modal closes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "auth error status reset when modal reopened",
+      "ok": true,
+      "detail": "\"\""
+    },
+    {
+      "name": "GET /egovmobile/deeplink requested on #egov-login",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "handoff: authModal closes, egovSignModal opens",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "QR rendered in #egov-qr-container",
+      "ok": true,
+      "detail": "{\"state\":\"ready\",\"canvas\":[220,220],\"img\":\"data:image/png;base64,\",\"html\":\"<canvas width=\\\"220\\\" height=\\\"220\\\" style=\\\"display: none;\\\"></canvas><img src=\\\"data:\"}"
+    },
+    {
+      "name": "fetchNonce() gets nonce from POST /get",
+      "ok": true,
+      "detail": "{\"nonce\":true,\"userId\":4242}"
+    },
+    {
+      "name": "sign(sig, nonce) returns user_id from POST /check",
+      "ok": true,
+      "detail": "{\"nonce\":true,\"userId\":4242}"
+    },
+    {
+      "name": "tariff click triggers confirm() (dismiss path)",
+      "ok": true,
+      "detail": "{\"type\":\"confirm\",\"message\":\"Для выбора тарифа необходимо войти в аккаунт. Перейти к авторизации?\"}"
+    },
+    {
+      "name": "plan button restored after dismiss",
+      "ok": true,
+      "detail": "{\"disabled\":false,\"busy\":null,\"text\":\"Выбрать тариф\"}"
+    },
+    {
+      "name": "stays on / after dismiss",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "accept confirm redirects to auth page /",
+      "ok": true,
+      "detail": "{\"type\":\"confirm\",\"message\":\"Для выбора тарифа необходимо войти в аккаунт. Перейти к авторизации?\"}"
+    },
+    {
+      "name": "no unexpected console errors on home (excluding intentional NCALayer failure)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no uncaught page errors on home",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no failed static requests on home",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no unexpected HTTP >=400 on home",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tariffs title",
+      "ok": true,
+      "detail": "Тарифы — DocSign | Электронная подпись документов онлайн"
+    },
+    {
+      "name": "tariffs h1 mentions tariff",
+      "ok": true,
+      "detail": "Выберите тариф для онлайн-подписания"
+    },
+    {
+      "name": "tariffs plans Basic/Standart/Premium",
+      "ok": true,
+      "detail": "Basic,Standart,Premium"
+    },
+    {
+      "name": "tariffs prices 1 990 / 3 990 / 7 990",
+      "ok": true,
+      "detail": "1 990 / 3 990 / 7 990"
+    },
+    {
+      "name": "tariffs limits 10 / 50 / unlimited",
+      "ok": true,
+      "detail": "10 документов | 50 документов | Безлимитные документы"
+    },
+    {
+      "name": "templates marked \"скоро\" x3",
+      "ok": true,
+      "detail": "скоро,скоро,скоро"
+    },
+    {
+      "name": "Standart marked \"Популярный\"",
+      "ok": true,
+      "detail": "Популярный"
+    },
+    {
+      "name": "comparison table 4 rows",
+      "ok": true,
+      "detail": "4"
+    },
+    {
+      "name": "3 payment steps + 4 FAQ items",
+      "ok": true,
+      "detail": "3/4"
+    },
+    {
+      "name": "tariffs page has single auth/egov ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tariffs no duplicate ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tariffs in-page anchors resolve",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tariffs nav links point to /#...",
+      "ok": true,
+      "detail": "/#how,/#features,/#security,/#pricing,/#faq"
+    },
+    {
+      "name": "no root-prefixed SVG icon refs on tariffs (incl. nav toggle)",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "tariffs no horizontal overflow @1440",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "tariffs all [data-reveal] visible after scroll",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "tariffs FAQ opens Q2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tariffs plan click -> confirm, stays on /tariffs after dismiss",
+      "ok": true,
+      "detail": "Для выбора тарифа необходимо войти в аккаунт. Перейти к авторизации?"
+    },
+    {
+      "name": "tariffs no console errors (except expected 401 from check-auth)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tariffs no page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tariffs no failed requests",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tariffs no unexpected HTTP >=400",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile no horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop nav hidden on mobile",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "nav toggle visible on mobile",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile menu opens with 5 links + scroll lock",
+      "ok": true,
+      "detail": "{\"open\":true,\"hidden\":false,\"expanded\":\"true\",\"bodyOverflow\":\"hidden\",\"links\":5} before=clip visible"
+    },
+    {
+      "name": "Escape closes mobile menu",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "menu link closes menu & scrolls to #pricing",
+      "ok": true,
+      "detail": "{\"open\":false,\"navOpen\":false,\"pricingTop\":78,\"headerH\":61,\"hash\":\"#pricing\"}"
+    },
+    {
+      "name": "mobile menu button opens auth modal and closes menu",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "auth modal fits mobile viewport",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile eGov QR modal opens and fits viewport",
+      "ok": true,
+      "detail": "[12,378,727.0625,844]"
+    },
+    {
+      "name": "no element sticks out of mobile viewport",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile no unexpected console errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile no page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile no failed requests",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile /tariffs: nav toggle icon renders + no overflow",
+      "ok": true,
+      "detail": "{\"visible\":true,\"w\":22,\"h\":22,\"pathW\":15,\"pathH\":8,\"stroke\":\"rgb(42, 15, 102)\",\"href\":\"#i-menu\",\"overflow\":0}"
+    },
+    {
+      "name": "tablet no horizontal overflow",
+      "ok": true,
+      "detail": "820"
+    },
+    {
+      "name": "tablet 820: 2-col advantages, stacked steps & plans, horizontal feature tabs",
+      "ok": true,
+      "detail": "{\"advRow\":2,\"stepsRow\":1,\"plansRow\":1,\"tabsDir\":\"row\",\"navToggleVisible\":true}"
+    },
+    {
+      "name": "tablet 820: demo on the left, steps beside it, heading above",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "768px: steps in one column, plans single column, no overflow",
+      "ok": true,
+      "detail": "{\"steps\":1,\"plans\":1,\"overflow\":0}"
+    },
+    {
+      "name": "tablet no console errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tablet no page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reduced-motion class applied",
+      "ok": true,
+      "detail": "{\"cls\":\"js reduced-motion reveal-fallback\",\"motionReady\":false,\"heroOpacity\":\"1\",\"stageOpacity\":\"1\",\"scrollBehavior\":\"auto\",\"animDuration\":\"1e-06s\"}"
+    },
+    {
+      "name": "reduced-motion: hero copy & stage immediately visible",
+      "ok": true,
+      "detail": "1/1"
+    },
+    {
+      "name": "reduced-motion: smooth scroll disabled",
+      "ok": true,
+      "detail": "auto"
+    },
+    {
+      "name": "reduced-motion: reveal items not hidden",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reduced-motion: signing demo frozen on the signed frame",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reduced-motion: gsap intro not run (no motion-ready)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reduced-motion: auth modal opens",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reduced-motion: no console errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reduced-motion: no page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no-GSAP fallback applied (reveal-fallback)",
+      "ok": true,
+      "detail": "js reveal-fallback"
+    },
+    {
+      "name": "no-GSAP: hero + reveals visible (after scroll)",
+      "ok": true,
+      "detail": "{\"cls\":\"js reveal-fallback\",\"hiddenHero\":0,\"hiddenReveal\":0,\"tabsWork\":true}"
+    },
+    {
+      "name": "no-GSAP: feature tabs still work",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no-GSAP: no page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "full ECP flow: POST /get issued",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "full ECP flow: sign message contains nonce + CMS params",
+      "ok": true,
+      "detail": "{\"module\":\"kz.gov.pki.knca.basics\",\"method\":\"sign\",\"dataLen\":32}"
+    },
+    {
+      "name": "full ECP flow: POST /check issued with signature + nonce",
+      "ok": true,
+      "detail": "{\"signature\":\"MOCK-CMS-SIGNATURE\",\"nonce\":\"f2BpCakiqwKO+jlzYYbhcsmotQP2eFzN\"}"
+    },
+    {
+      "name": "full ECP flow: redirected to /user/dashboard?user_id=4242",
+      "ok": true,
+      "detail": "http://127.0.0.1:4183/user/dashboard?user_id=4242"
+    },
+    {
+      "name": "dashboard demo page rendered after auth",
+      "ok": true,
+      "detail": "Вход выполнен в демо-режиме"
+    },
+    {
+      "name": "ECP success flow: no page errors",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

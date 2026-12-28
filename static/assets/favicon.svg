@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4a22d4"/><stop offset=".55" stop-color="#331285"/><stop offset="1" stop-color="#1e0b4b"/>
+    </linearGradient>
+    <linearGradient id="petalA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e3dbfd"/><stop offset="1" stop-color="#c3b8f8"/>
+    </linearGradient>
+    <linearGradient id="petalB" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4eff9"/><stop offset="1" stop-color="#d3c9fb"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".28" cy=".18" r=".8">
+      <stop offset="0" stop-color="#c8bdf9" stop-opacity=".5"/><stop offset=".55" stop-color="#c8bdf9" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="17" fill="url(#bg)"/>
+  <rect width="64" height="64" rx="17" fill="url(#glow)"/>
+  <g transform="translate(8 10)">
+    <path d="M5 26C8 16 16 8 27 5 23 12 21 18 21 25 15 27 9 27 5 26Z" fill="url(#petalA)"/>
+    <path d="M20 31C22 22 29 13 42 8 36 16 33 24 32 33 28 33 23 33 20 31Z" fill="url(#petalB)"/>
+    <path d="M7 36C16 39 30 39 43 34" fill="none" stroke="#f2edfa" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+</svg>

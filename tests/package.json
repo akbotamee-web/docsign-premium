@@ -1,0 +1,16 @@
+{
+  "name": "docsign-premium-qa",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Playwright QA scenarios for the local DocSign Premium preview (not connected to production).",
+  "scripts": {
+    "test": "node functional.mjs",
+    "extended": "node extended.mjs",
+    "shots": "node screenshots.mjs",
+    "egov": "node egov-mobile.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.52.0"
+  }
+}

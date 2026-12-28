@@ -1,0 +1,197 @@
+[
+  {
+    "name": "demo mobile: upload → participants → method → signed",
+    "ok": true,
+    "detail": "upload,team,sign,done"
+  },
+  {
+    "name": "demo tablet: upload → participants → method → signed",
+    "ok": true,
+    "detail": "upload,team,sign,done"
+  },
+  {
+    "name": "demo mobile: organizer + 4 invited, only example.com addresses",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "demo tablet: organizer + 4 invited, only example.com addresses",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "demo tablet: no overflow, no errors",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "demo mobile: no overflow, no errors",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "demo desktop: upload → participants → method → signed",
+    "ok": true,
+    "detail": "upload,team,sign,done"
+  },
+  {
+    "name": "demo desktop: organizer + 4 invited, only example.com addresses",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "demo desktop: no overflow, no errors",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "demo desktop: a click on step 2 plays the scene to it",
+    "ok": true,
+    "detail": "7.30"
+  },
+  {
+    "name": "folder: the active tab shows the time to the next page",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "folder: the old page turns over the new one, no doubled ids",
+    "ok": true,
+    "detail": "{\"ghost\":1,\"open\":true,\"ids\":0}"
+  },
+  {
+    "name": "folder: the turned page is removed, self-turning stops after a click",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "folder: quick clicks end on the last page, everything visible",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "security: the shield is put together",
+    "ok": true,
+    "detail": "0.0,0.0,0.0,0.0"
+  },
+  {
+    "name": "pricing: three plans side by side, prices exact after the count",
+    "ok": true,
+    "detail": "{\"y\":[60,490,968],\"price\":\"1 990,3 990,7 990\"}"
+  },
+  {
+    "name": "questions: the seal is the dot of the question mark and covers nothing",
+    "ok": true,
+    "detail": "{\"dot\":112,\"card\":true,\"title\":true}"
+  },
+  {
+    "name": "final: the seal strikes again on click",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "desktop: everything is visible after the scroll",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "desktop: no errors",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "tariffs: the column under the cursor lights up",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "tariffs: everything is visible after the scroll",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "tariffs: no overflow, no errors",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "/: 14 widths from 320 to 1920, nothing sticks out",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "/tariffs: 14 widths from 320 to 1920, nothing sticks out",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "mobile 390: everything is visible after the scroll",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "mobile 390: tabs work by touch",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "mobile 390: the page is exactly as wide as the screen, no errors",
+    "ok": true,
+    "detail": "390 "
+  },
+  {
+    "name": "mobile 390: live 3D is not loaded",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "tablet 820: everything is visible after the scroll",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "tablet 820: tabs work by touch",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "tablet 820: the page is exactly as wide as the screen, no errors",
+    "ok": true,
+    "detail": "820 "
+  },
+  {
+    "name": "tablet 820: live 3D is not loaded",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "reduced motion /: the finished picture, nothing hidden",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "reduced motion: headings are whole, no page turns",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "reduced motion /tariffs: the finished picture, nothing hidden",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "without GSAP /: the finished picture, nothing hidden",
+    "ok": true,
+    "detail": "Failed to load resource: net::ERR_FAILED"
+  },
+  {
+    "name": "without GSAP: headings are whole, no page turns",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "without GSAP /tariffs: the finished picture, nothing hidden",
+    "ok": true,
+    "detail": "Failed to load resource: net::ERR_FAILED"
+  }
+]

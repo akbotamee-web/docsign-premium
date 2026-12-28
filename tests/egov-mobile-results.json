@@ -1,0 +1,407 @@
+[
+  {
+    "name": "iPhone SE /: app button instead of QR, on screen",
+    "ok": true,
+    "detail": "{\"button\":true,\"qr\":false,\"href\":\"https://m.egov.kz/mobileSign/?link=https://docsign.kz/mgovSign\",\"ios\":true,\"android\":false,\"retry\":false,\"buttonOnScreen\":true,\"buttonHeight\":62,\"fits\":true}"
+  },
+  {
+    "name": "iPhone SE /: button uses the server's official link unchanged",
+    "ok": true,
+    "detail": "https://m.egov.kz/mobileSign/?link=https://docsign.kz/mgovSign"
+  },
+  {
+    "name": "iPhone SE /: store link for this platform only",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "iPhone 13 /: app button instead of QR, on screen",
+    "ok": true,
+    "detail": "{\"button\":true,\"qr\":false,\"href\":\"https://m.egov.kz/mobileSign/?link=https://docsign.kz/mgovSign\",\"ios\":true,\"android\":false,\"retry\":false,\"buttonOnScreen\":true,\"buttonHeight\":62,\"fits\":true}"
+  },
+  {
+    "name": "iPhone 13 /: button uses the server's official link unchanged",
+    "ok": true,
+    "detail": "https://m.egov.kz/mobileSign/?link=https://docsign.kz/mgovSign"
+  },
+  {
+    "name": "iPhone 13 /: store link for this platform only",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "iPhone SE /: tap opens the link, DocSign stays with the modal open",
+    "ok": true,
+    "detail": "https://m.egov.kz/mobileSign/?link=https://docsign.kz/mgovSign"
+  },
+  {
+    "name": "iPhone SE /: QR for another device on request",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "iPhone 13 /: tap opens the link, DocSign stays with the modal open",
+    "ok": true,
+    "detail": "https://m.egov.kz/mobileSign/?link=https://docsign.kz/mgovSign"
+  },
+  {
+    "name": "iPhone 13 /: QR for another device on request",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "iPhone SE /: QR hidden again after closing",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "iPhone SE /: no page errors",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "iPhone 13 /: QR hidden again after closing",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "iPhone 13 /: no page errors",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "iPhone SE /tariffs: app button instead of QR, on screen",
+    "ok": true,
+    "detail": "{\"button\":true,\"qr\":false,\"href\":\"https://m.egov.kz/mobileSign/?link=https://docsign.kz/mgovSign\",\"ios\":true,\"android\":false,\"retry\":false,\"buttonOnScreen\":true,\"buttonHeight\":62,\"fits\":true}"
+  },
+  {
+    "name": "iPhone SE /tariffs: button uses the server's official link unchanged",
+    "ok": true,
+    "detail": "https://m.egov.kz/mobileSign/?link=https://docsign.kz/mgovSign"
+  },
+  {
+    "name": "iPhone SE /tariffs: store link for this platform only",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "iPhone SE /tariffs: tap opens the link, DocSign stays with the modal open",
+    "ok": true,
+    "detail": "https://m.egov.kz/mobileSign/?link=https://docsign.kz/mgovSign"
+  },
+  {
+    "name": "iPhone 13 /tariffs: app button instead of QR, on screen",
+    "ok": true,
+    "detail": "{\"button\":true,\"qr\":false,\"href\":\"https://m.egov.kz/mobileSign/?link=https://docsign.kz/mgovSign\",\"ios\":true,\"android\":false,\"retry\":false,\"buttonOnScreen\":true,\"buttonHeight\":62,\"fits\":true}"
+  },
+  {
+    "name": "iPhone 13 /tariffs: button uses the server's official link unchanged",
+    "ok": true,
+    "detail": "https://m.egov.kz/mobileSign/?link=https://docsign.kz/mgovSign"
+  },
+  {
+    "name": "iPhone 13 /tariffs: store link for this platform only",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "iPhone SE /tariffs: QR for another device on request",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "iPhone 13 /tariffs: tap opens the link, DocSign stays with the modal open",
+    "ok": true,
+    "detail": "https://m.egov.kz/mobileSign/?link=https://docsign.kz/mgovSign"
+  },
+  {
+    "name": "iPhone 13 /tariffs: QR for another device on request",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "iPhone SE /tariffs: QR hidden again after closing",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "iPhone SE /tariffs: no page errors",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "iPhone 13 /tariffs: QR hidden again after closing",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "iPhone 13 /tariffs: no page errors",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Pixel 7 /: app button instead of QR, on screen",
+    "ok": true,
+    "detail": "{\"button\":true,\"qr\":false,\"href\":\"https://m.egov.kz/mobileSign/?link=https://docsign.kz/mgovSign\",\"ios\":false,\"android\":true,\"retry\":false,\"buttonOnScreen\":true,\"buttonHeight\":62,\"fits\":true}"
+  },
+  {
+    "name": "Pixel 7 /: button uses the server's official link unchanged",
+    "ok": true,
+    "detail": "https://m.egov.kz/mobileSign/?link=https://docsign.kz/mgovSign"
+  },
+  {
+    "name": "Pixel 7 /: store link for this platform only",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Android 360x640 /: app button instead of QR, on screen",
+    "ok": true,
+    "detail": "{\"button\":true,\"qr\":false,\"href\":\"https://m.egov.kz/mobileSign/?link=https://docsign.kz/mgovSign\",\"ios\":false,\"android\":true,\"retry\":false,\"buttonOnScreen\":true,\"buttonHeight\":62,\"fits\":true}"
+  },
+  {
+    "name": "Android 360x640 /: button uses the server's official link unchanged",
+    "ok": true,
+    "detail": "https://m.egov.kz/mobileSign/?link=https://docsign.kz/mgovSign"
+  },
+  {
+    "name": "Android 360x640 /: store link for this platform only",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Pixel 7 /: tap opens the link, DocSign stays with the modal open",
+    "ok": true,
+    "detail": "https://m.egov.kz/mobileSign/?link=https://docsign.kz/mgovSign"
+  },
+  {
+    "name": "Pixel 7 /: QR for another device on request",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Android 360x640 /: tap opens the link, DocSign stays with the modal open",
+    "ok": true,
+    "detail": "https://m.egov.kz/mobileSign/?link=https://docsign.kz/mgovSign"
+  },
+  {
+    "name": "Android 360x640 /: QR for another device on request",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Pixel 7 /: QR hidden again after closing",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Pixel 7 /: no page errors",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Android 360x640 /: QR hidden again after closing",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Android 360x640 /: no page errors",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Pixel 7 /tariffs: app button instead of QR, on screen",
+    "ok": true,
+    "detail": "{\"button\":true,\"qr\":false,\"href\":\"https://m.egov.kz/mobileSign/?link=https://docsign.kz/mgovSign\",\"ios\":false,\"android\":true,\"retry\":false,\"buttonOnScreen\":true,\"buttonHeight\":62,\"fits\":true}"
+  },
+  {
+    "name": "Pixel 7 /tariffs: button uses the server's official link unchanged",
+    "ok": true,
+    "detail": "https://m.egov.kz/mobileSign/?link=https://docsign.kz/mgovSign"
+  },
+  {
+    "name": "Pixel 7 /tariffs: store link for this platform only",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Android 360x640 /tariffs: app button instead of QR, on screen",
+    "ok": true,
+    "detail": "{\"button\":true,\"qr\":false,\"href\":\"https://m.egov.kz/mobileSign/?link=https://docsign.kz/mgovSign\",\"ios\":false,\"android\":true,\"retry\":false,\"buttonOnScreen\":true,\"buttonHeight\":62,\"fits\":true}"
+  },
+  {
+    "name": "Android 360x640 /tariffs: button uses the server's official link unchanged",
+    "ok": true,
+    "detail": "https://m.egov.kz/mobileSign/?link=https://docsign.kz/mgovSign"
+  },
+  {
+    "name": "Android 360x640 /tariffs: store link for this platform only",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Pixel 7 /tariffs: tap opens the link, DocSign stays with the modal open",
+    "ok": true,
+    "detail": "https://m.egov.kz/mobileSign/?link=https://docsign.kz/mgovSign"
+  },
+  {
+    "name": "Pixel 7 /tariffs: QR for another device on request",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Android 360x640 /tariffs: tap opens the link, DocSign stays with the modal open",
+    "ok": true,
+    "detail": "https://m.egov.kz/mobileSign/?link=https://docsign.kz/mgovSign"
+  },
+  {
+    "name": "Android 360x640 /tariffs: QR for another device on request",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Pixel 7 /tariffs: QR hidden again after closing",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Pixel 7 /tariffs: no page errors",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Android 360x640 /tariffs: QR hidden again after closing",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Android 360x640 /tariffs: no page errors",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "iPad (desktop UA) /: app button instead of QR, on screen",
+    "ok": true,
+    "detail": "{\"button\":true,\"qr\":false,\"href\":\"https://m.egov.kz/mobileSign/?link=https://docsign.kz/mgovSign\",\"ios\":true,\"android\":false,\"retry\":false,\"buttonOnScreen\":true,\"buttonHeight\":62,\"fits\":true}"
+  },
+  {
+    "name": "iPad (desktop UA) /: button uses the server's official link unchanged",
+    "ok": true,
+    "detail": "https://m.egov.kz/mobileSign/?link=https://docsign.kz/mgovSign"
+  },
+  {
+    "name": "iPad (desktop UA) /: store link for this platform only",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "iPad (desktop UA) /: tap opens the link, DocSign stays with the modal open",
+    "ok": true,
+    "detail": "https://m.egov.kz/mobileSign/?link=https://docsign.kz/mgovSign"
+  },
+  {
+    "name": "iPad (desktop UA) /: QR for another device on request",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "desktop /: QR as before, no app button",
+    "ok": true,
+    "detail": "{\"button\":false,\"qr\":true,\"href\":\"https://m.egov.kz/mobileSign/?link=https://docsign.kz/mgovSign\",\"ios\":false,\"android\":false,\"retry\":false,\"buttonOnScreen\":false,\"buttonHeight\":0,\"fits\":true}"
+  },
+  {
+    "name": "desktop /: no page errors",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "iPad (desktop UA) /: QR hidden again after closing",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "iPad (desktop UA) /: no page errors",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "desktop /tariffs: QR as before, no app button",
+    "ok": true,
+    "detail": "{\"button\":false,\"qr\":true,\"href\":\"https://m.egov.kz/mobileSign/?link=https://docsign.kz/mgovSign\",\"ios\":false,\"android\":false,\"retry\":false,\"buttonOnScreen\":false,\"buttonHeight\":0,\"fits\":true}"
+  },
+  {
+    "name": "desktop /tariffs: no page errors",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "iPad (desktop UA) /tariffs: app button instead of QR, on screen",
+    "ok": true,
+    "detail": "{\"button\":true,\"qr\":false,\"href\":\"https://m.egov.kz/mobileSign/?link=https://docsign.kz/mgovSign\",\"ios\":true,\"android\":false,\"retry\":false,\"buttonOnScreen\":true,\"buttonHeight\":62,\"fits\":true}"
+  },
+  {
+    "name": "iPad (desktop UA) /tariffs: button uses the server's official link unchanged",
+    "ok": true,
+    "detail": "https://m.egov.kz/mobileSign/?link=https://docsign.kz/mgovSign"
+  },
+  {
+    "name": "iPad (desktop UA) /tariffs: store link for this platform only",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "iPad (desktop UA) /tariffs: tap opens the link, DocSign stays with the modal open",
+    "ok": true,
+    "detail": "https://m.egov.kz/mobileSign/?link=https://docsign.kz/mgovSign"
+  },
+  {
+    "name": "iPad (desktop UA) /tariffs: QR for another device on request",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "iPad (desktop UA) /tariffs: QR hidden again after closing",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "iPad (desktop UA) /tariffs: no page errors",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "narrow desktop window /: QR as before, no app button",
+    "ok": true,
+    "detail": "{\"button\":false,\"qr\":true,\"href\":\"https://m.egov.kz/mobileSign/?link=https://docsign.kz/mgovSign\",\"ios\":false,\"android\":false,\"retry\":false,\"buttonOnScreen\":false,\"buttonHeight\":0,\"fits\":true}"
+  },
+  {
+    "name": "narrow desktop window /: no page errors",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "narrow desktop window /tariffs: QR as before, no app button",
+    "ok": true,
+    "detail": "{\"button\":false,\"qr\":true,\"href\":\"https://m.egov.kz/mobileSign/?link=https://docsign.kz/mgovSign\",\"ios\":false,\"android\":false,\"retry\":false,\"buttonOnScreen\":false,\"buttonHeight\":0,\"fits\":true}"
+  },
+  {
+    "name": "narrow desktop window /tariffs: no page errors",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "phone, server error: message with retry, no dead button",
+    "ok": true,
+    "detail": "{\"button\":false,\"qr\":true,\"href\":null,\"ios\":false,\"android\":false,\"retry\":true,\"buttonOnScreen\":false,\"buttonHeight\":0,\"fits\":true}"
+  },
+  {
+    "name": "phone, retry restores the button",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "phone, unexpected link host: never put into the button, QR shown",
+    "ok": true,
+    "detail": "{\"button\":false,\"qr\":true,\"href\":null,\"ios\":false,\"android\":false,\"retry\":false,\"buttonOnScreen\":false,\"buttonHeight\":0,\"fits\":true}"
+  }
+]

@@ -1,0 +1,167 @@
+{
+  "date": "2026-12-28T11:28:44.372Z",
+  "passed": 32,
+  "total": 32,
+  "results": [
+    {
+      "name": "tab 1 \"ЭЦП и eGov Mobile\" selected & active",
+      "ok": true,
+      "detail": "{\"selected\":\"true\",\"hidden\":false,\"width\":1320}"
+    },
+    {
+      "name": "tab 1 has visual + heading + list",
+      "ok": true,
+      "detail": "h3=\"Входите привычным способом\" visual=\"feature-visual fv-auth\" list=3"
+    },
+    {
+      "name": "tab 1 label matches \"ЭЦП и eGov Mobile\"",
+      "ok": true,
+      "detail": "ЭЦП и eGov MobileДва способа подтвердить личность"
+    },
+    {
+      "name": "tab 2 \"QR-подписание\" selected & active",
+      "ok": true,
+      "detail": "{\"selected\":\"true\",\"hidden\":false,\"width\":1320}"
+    },
+    {
+      "name": "tab 2 has visual + heading + list",
+      "ok": true,
+      "detail": "h3=\"Подпись — одним сканированием\" visual=\"feature-visual fv-qr\" list=3"
+    },
+    {
+      "name": "tab 2 label matches \"QR-подписание\"",
+      "ok": true,
+      "detail": "QR-подписаниеПодтверждение в приложении по QR"
+    },
+    {
+      "name": "tab 3 \"Загрузка PDF\" selected & active",
+      "ok": true,
+      "detail": "{\"selected\":\"true\",\"hidden\":false,\"width\":1320}"
+    },
+    {
+      "name": "tab 3 has visual + heading + list",
+      "ok": true,
+      "detail": "h3=\"Документы в формате PDF\" visual=\"feature-visual fv-pdf\" list=3"
+    },
+    {
+      "name": "tab 3 label matches \"Загрузка PDF\"",
+      "ok": true,
+      "detail": "Загрузка PDFАвтоматическая разметка страниц"
+    },
+    {
+      "name": "tab 4 \"Коллективное подписание\" selected & active",
+      "ok": true,
+      "detail": "{\"selected\":\"true\",\"hidden\":false,\"width\":1320}"
+    },
+    {
+      "name": "tab 4 has visual + heading + list",
+      "ok": true,
+      "detail": "h3=\"До пяти участников в одном документе\" visual=\"feature-visual fv-team\" list=3"
+    },
+    {
+      "name": "tab 4 label matches \"Коллективное подписание\"",
+      "ok": true,
+      "detail": "Коллективное подписаниеДо 5 участников в документе"
+    },
+    {
+      "name": "tab 5 \"Облачное хранение\" selected & active",
+      "ok": true,
+      "detail": "{\"selected\":\"true\",\"hidden\":false,\"width\":1320}"
+    },
+    {
+      "name": "tab 5 has visual + heading + list",
+      "ok": true,
+      "detail": "h3=\"Все документы в одном месте\" visual=\"feature-visual fv-cloud\" list=3"
+    },
+    {
+      "name": "tab 5 label matches \"Облачное хранение\"",
+      "ok": true,
+      "detail": "Облачное хранениеДоступ 24/7 с любого устройства"
+    },
+    {
+      "name": "tabs: no page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "compare hint is visible on mobile and names the gesture",
+      "ok": true,
+      "detail": "\n            \n            Листайте таблицу вправо, чтобы увидеть все тарифы\n          "
+    },
+    {
+      "name": "compare table scrolls horizontally on mobile",
+      "ok": true,
+      "detail": "{\"sw\":720,\"cw\":330,\"left\":0}"
+    },
+    {
+      "name": "compare table last column (Premium) reachable by scroll",
+      "ok": true,
+      "detail": "{\"left\":390,\"sw\":720,\"cw\":330,\"lastVisible\":true,\"lastText\":\"Премиум7 990 ₸ / месяц\"}"
+    },
+    {
+      "name": "page itself does not overflow horizontally on /tariffs mobile",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "payment QR modal opens after create-payment",
+      "ok": true,
+      "detail": "{\"shown\":true,\"title\":\"Оплата тарифа\",\"lead\":\"Отсканируйте QR-код камерой телефона и подтвердите оплату в Kaspi.kz.\",\"imgAlt\":\"QR-код для оплаты через Kaspi.kz\",\"imgW\":164,\"imgH\":164,\"imgShown\":200,\"timer\":\"2:00\",\"fits\":true}"
+    },
+    {
+      "name": "payment modal: title, Kaspi lead, QR 200px, timer, fits viewport",
+      "ok": true,
+      "detail": "{\"shown\":true,\"title\":\"Оплата тарифа\",\"lead\":\"Отсканируйте QR-код камерой телефона и подтвердите оплату в Kaspi.kz.\",\"imgAlt\":\"QR-код для оплаты через Kaspi.kz\",\"imgW\":164,\"imgH\":164,\"imgShown\":200,\"timer\":\"2:00\",\"fits\":true}"
+    },
+    {
+      "name": "create-payment POST body correct",
+      "ok": true,
+      "detail": "[{\"user_id\":4242,\"tariff_plan\":\"Standart\"}]"
+    },
+    {
+      "name": "checkord polled for order 777001",
+      "ok": true,
+      "detail": "[1,2]"
+    },
+    {
+      "name": "update-subscription POST body has order_id 777001",
+      "ok": true,
+      "detail": "{\"order_id\":777001}"
+    },
+    {
+      "name": "success toast shown",
+      "ok": true,
+      "detail": "Оплата прошла успешно! Тариф активирован.×"
+    },
+    {
+      "name": "redirected to /user/dashboard + payment_completed flag",
+      "ok": true,
+      "detail": "{\"path\":\"/user/dashboard\",\"paid\":\"true\",\"h1\":\"Вход выполнен в демо-режиме\"}"
+    },
+    {
+      "name": "payment flow: no page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: redirects to Kaspi with service_id and order id",
+      "ok": true,
+      "detail": "https://kaspi.kz/pay/NSCompany?service_id=6692&10661=555123"
+    },
+    {
+      "name": "mobile: arrives on Kaspi stub",
+      "ok": true,
+      "detail": "https://kaspi.kz/pay/NSCompany?service_id=6692&10661=555123"
+    },
+    {
+      "name": "create-payment 500: error toast shown",
+      "ok": true,
+      "detail": "Ошибка при создании счёта. Попробуйте позже.×"
+    },
+    {
+      "name": "create-payment 500: button restored, no QR modal",
+      "ok": true,
+      "detail": "{\"toast\":\"Ошибка при создании счёта. Попробуйте позже.×\",\"disabled\":false,\"busy\":null,\"modalShown\":false}"
+    }
+  ]
+}
