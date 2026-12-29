@@ -103,7 +103,7 @@
         const ctx = canvas.getContext('2d'), shadeCtx = shade.getContext('2d');
         const body = document.createElement('canvas'), bodyCtx = body.getContext('2d'); // the finished part of a growing ribbon
         let grow = hidden ? 0 : 1, size = null, d = 1, n = 0, P = [], X = [], Y = [], cloth = null;
-        let shown = 0, laid = 0, turn = 0, frame = 0, asked = false;
+        let shown = 0, laid = 0, frame = 0, asked = false, castAt = 0, castLater = 0;
 
         // the shape and the colours are worked out once for a size of the window
         function refresh() {
@@ -168,10 +168,19 @@
         }
 
         // lit edges give the band thickness, thin light lines go beside it
-        function trim(end) {
+        // area: [left, top, right, bottom] in css pixels, only what crosses it is drawn
+        function trim(end, area) {
             const along = (at, from, to, step) => {
+                let before = null, inside = false; // the last point, and whether its line is being drawn
                 ctx.beginPath();
-                for (let i = from; i <= to && i < n; i += step) { const w = at(i) * taper(i, end); ctx.lineTo(P[i][0] + X[i] * w, P[i][1] + Y[i] * w); }
+                for (let i = from; i <= to && i < n; i += step) {
+                    const w = at(i) * taper(i, end), x = P[i][0] + X[i] * w, y = P[i][1] + Y[i] * w;
+                    const near = !area || (x > area[0] - 12 && x < area[2] + 12 && y > area[1] - 12 && y < area[3] + 12);
+                    if (near && !inside && before) ctx.moveTo(before[0], before[1]);
+                    if (near || inside) ctx.lineTo(x, y);
+                    before = [x, y];
+                    inside = near;
+                }
                 ctx.stroke();
             };
             ctx.lineCap = 'round';
@@ -222,10 +231,28 @@
             shadeCtx.globalCompositeOperation = 'source-over';
         }
 
+        // the shadow is soft, so while the ribbon grows it may be a moment late: each cast copies the whole canvas
+        function castSoon(now) {
+            window.clearTimeout(castLater);
+            if (now || performance.now() - castAt > 140) { castAt = performance.now(); cast(); } else castLater = window.setTimeout(() => castSoon(true), 150);
+        }
+
         const clear = () => { ctx.setTransform(d, 0, 0, d, 0, 0); ctx.clearRect(0, 0, size.w, size.h); };
         const copy = (on) => { body.width = on ? canvas.width : 0; body.height = on ? canvas.height : 0; }; // memory only while it is needed
 
-        // While the ribbon grows, only its new steps and the pointed end are painted: the rest is copied.
+        // The part of the canvas that changes when the end moves from one step to another: the pointed end, before and after.
+        function changed(from, to) {
+            const area = [Infinity, Infinity, -Infinity, -Infinity];
+            for (let i = Math.max(0, from - TIP - 4); i < Math.min(n, to + FINE + 2); i++) {
+                const wx = Math.abs(X[i]) * 2.6 + 10, wy = Math.abs(Y[i]) * 2.6 + 10, [x, y] = P[i];
+                area[0] = Math.min(area[0], x - wx); area[1] = Math.min(area[1], y - wy);
+                area[2] = Math.max(area[2], x + wx); area[3] = Math.max(area[3], y + wy);
+            }
+            const px = [Math.floor(area[0] * d), Math.floor(area[1] * d), Math.ceil(area[2] * d), Math.ceil(area[3] * d)];
+            return [Math.max(0, px[0]), Math.max(0, px[1]), Math.min(canvas.width, px[2]), Math.min(canvas.height, px[3])];
+        }
+
+        // While the ribbon grows, only its new steps and the pointed end are painted: the rest stays as it is.
         const flat = () => !canvas.width || !canvas.height || !shade.width || !shade.height; // not laid out yet: nothing to draw on
         function paint() {
             if (!n || flat()) refresh();
@@ -233,19 +260,25 @@
             const end = Math.max(2, Math.ceil((n - 1) * grow));
             if (end === shown) return;
             const done = end >= n - 1;
-            clear();
-            if (done && !laid) lay(ctx, 0, end, end);
-            else {
+            if (done && !laid) { clear(); lay(ctx, 0, end, end); trim(end); } else {
                 if (!laid) copy(true);
-                const solid = Math.max(laid, end - TIP);
+                const solid = Math.max(laid, end - TIP), [l, t, r, b] = changed(shown, end), w = r - l, h = b - t;
                 lay(bodyCtx, laid, solid, Infinity);
                 laid = solid;
-                ctx.setTransform(1, 0, 0, 1, 0, 0);
-                ctx.drawImage(body, 0, 0);
-                lay(ctx, solid, end, end);
+                if (w > 0 && h > 0) {
+                    ctx.save();
+                    ctx.setTransform(1, 0, 0, 1, 0, 0);
+                    ctx.beginPath();
+                    ctx.rect(l, t, w, h);
+                    ctx.clip();
+                    ctx.clearRect(l, t, w, h);
+                    ctx.drawImage(body, l, t, w, h, l, t, w, h);
+                    lay(ctx, solid, end, end);
+                    trim(end, [l / d, t / d, r / d, b / d]);
+                    ctx.restore();
+                }
             }
-            trim(end);
-            if (done || ++turn % 3 === 1) cast();
+            castSoon(done);
             if (done) { copy(false); laid = 0; }
             shown = end;
         }
@@ -294,6 +327,7 @@
             const next = measure();
             if (Math.abs(next.w - size.w) < 1 && Math.abs(next.h - size.h) < 1) return;
             window.cancelAnimationFrame(frame);
+            window.clearTimeout(castLater);
             copy(false);
             refresh();
             paint();
@@ -321,11 +355,18 @@
     function start3D() {
         if (started || !objects.length) return;
         started = true;
-        (window.requestIdleCallback || window.setTimeout)(() => {
+        // The first preparation holds the graphics card for a moment, so it waits until the page and the mouse stand still.
+        let timer = 0;
+        const signs = ['scroll', 'pointermove', 'wheel'];
+        const wait = () => { window.clearTimeout(timer); timer = window.setTimeout(go, 450); };
+        const go = () => {
+            signs.forEach((sign) => window.removeEventListener(sign, wait));
             worker = new Worker('static/js/scene3d.js');
             worker.onmessage = ({ data }) => { if (data.failed) stop3D(); else objects[data.id].show(data.bitmap); };
             worker.onerror = stop3D;
-        });
+        };
+        signs.forEach((sign) => window.addEventListener(sign, wait, { passive: true }));
+        wait();
     }
     if (!document.querySelector('.hero-stage')) window.addEventListener('load', start3D, { once: true });
 

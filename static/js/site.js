@@ -238,7 +238,7 @@
                 entry.target.classList.add('is-in');
                 io.unobserve(entry.target);
             });
-        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+        }, { rootMargin: '9999999px 0px -8% 0px', threshold: 0 }); // reaches far above the screen: what a quick scroll has passed must not stay hidden
         targets.forEach((el) => io.observe(el));
     }
 
@@ -408,6 +408,7 @@
         initFallbackReveal();
     }
 
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+    // deferred scripts run before DOMContentLoaded, and the start needs all of them
+    if (document.readyState !== 'complete') document.addEventListener('DOMContentLoaded', boot);
     else boot();
 })();

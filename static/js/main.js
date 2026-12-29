@@ -1,23 +1,23 @@
+// The login itself is the site's own, unchanged code: NCALayer, POST /get, POST /check.
+// On the live site these files are shared with the personal account and are taken from /static/js/.
 import ncaWebSocketManager from './ncaWebSocketManager.js';
 import { signData } from './ncalayer.js';
 import { fetchNonce, sign } from './auth_service.js';
 
 /**
- * DocSign — ECP (ЭЦП) authentication.
+ * DocSign — ECP (ЭЦП) login buttons.
  *
- * Flow preserved from production:
- *   1. open WebSocket to NCALayer (wss://127.0.0.1:13579/)
- *   2. POST /get             -> { nonce }
- *   3. NCALayer sign(nonce)  -> CMS signature
- *   4. POST /check           -> { user_id }
- *   5. redirect to /user/dashboard?user_id=...
+ * The order of steps is the same as before the redesign:
+ *   1. WebSocket to NCALayer   2. POST /get -> nonce   3. NCALayer signs the nonce
+ *   4. POST /check -> user_id  5. /user/dashboard?user_id=...
  *
- * Every button with id="ecp-login" or data-auth="ecp" starts the same flow.
- * eGov Mobile entry points are opened through Bootstrap modals and handled by
- * egovmobile_auth.js, so no click handler is attached to them here.
+ * Added here is only what the visitor sees: the busy state, and a clear message
+ * when NCALayer is not running, is closed, or the signing window is cancelled.
+ * eGov Mobile buttons are handled by egovmobile_auth.js.
  */
 const ECP_SELECTOR = '#ecp-login, [data-auth="ecp"]';
-let ecpInFlight = false;
+const CONNECT_LIMIT = 15000;
+let stop = null; // ends the attempt in progress
 
 function setAuthStatus(message, state = 'info') {
     const status = document.getElementById('auth-status');
@@ -27,75 +27,76 @@ function setAuthStatus(message, state = 'info') {
     status.classList.toggle('is-visible', Boolean(message));
 }
 
-function emitToast(message, type = 'error') {
-    document.dispatchEvent(new CustomEvent('docsign:toast', { detail: { message, type } }));
-}
-
 function setButtonBusy(button, busy) {
-    if (!button) return;
     if (busy) {
-        if (!button.dataset.originalHtml) button.dataset.originalHtml = button.innerHTML;
-        button.disabled = true;
-        button.setAttribute('aria-busy', 'true');
-        button.classList.add('is-busy');
-        const label = button.dataset.busyLabel || 'Подключение к NCALayer…';
-        button.innerHTML = `<span class="ds-spinner" aria-hidden="true"></span><span class="auth-option-text"><strong>${label}</strong><small>Подтвердите подпись в открывшемся окне</small></span>`;
-    } else {
-        button.disabled = false;
-        button.removeAttribute('aria-busy');
-        button.classList.remove('is-busy');
-        if (button.dataset.originalHtml) {
-            button.innerHTML = button.dataset.originalHtml;
-            delete button.dataset.originalHtml;
-        }
+        button.dataset.originalHtml = button.innerHTML;
+        button.innerHTML = '<span class="ds-spinner" aria-hidden="true"></span><span class="auth-option-text"><strong>Подключение к NCALayer…</strong><small>Подтвердите подпись в открывшемся окне</small></span>';
+    } else if (button.dataset.originalHtml) {
+        button.innerHTML = button.dataset.originalHtml;
+        delete button.dataset.originalHtml;
     }
+    button.disabled = busy;
+    button.classList.toggle('is-busy', busy);
+    if (busy) button.setAttribute('aria-busy', 'true');
+    else button.removeAttribute('aria-busy');
 }
 
-export async function handleEcpLogin(event) {
-    const button = event?.currentTarget || document.getElementById('ecp-login');
-    if (ecpInFlight) return;
-    ecpInFlight = true;
+// NCALayer closed, or an answer without a signature (the window was cancelled).
+// Its greeting has neither `status` nor `code` and is not an answer.
+function watchForRefusal(refuse) {
+    ncaWebSocketManager.ws.addEventListener('close', () => refuse(new Error('NCALayer closed the connection')));
+    ncaWebSocketManager.onMessage((data) => {
+        let answer = null;
+        try { answer = JSON.parse(data); } catch (error) { return; }
+        const signed = answer && answer.body && answer.body.result;
+        if (answer && !signed && ('status' in answer || 'code' in answer)) refuse(new Error('NCALayer returned no signature'));
+    });
+}
 
-    document.querySelectorAll(ECP_SELECTOR).forEach((btn) => setButtonBusy(btn, true));
-    setAuthStatus('Подключаемся к NCALayer и запрашиваем одноразовый код…', 'info');
+async function handleEcpLogin() {
+    if (stop) return;
+    let quiet = false;
+    const refused = new Promise((resolve, reject) => { stop = reject; });
+    refused.catch(() => {});
+    const orRefused = (step) => Promise.race([step, refused]);
+    const buttons = document.querySelectorAll(ECP_SELECTOR);
+    buttons.forEach((button) => setButtonBusy(button, true));
+    setAuthStatus('Подключаемся к NCALayer и запрашиваем одноразовый код…');
+
+    const modal = document.getElementById('authModal');
+    const onHide = () => { quiet = true; stop(new Error('The visitor closed the window')); };
+    if (modal) modal.addEventListener('hide.bs.modal', onHide);
+    const limit = setTimeout(() => stop(new Error('NCALayer did not answer')), CONNECT_LIMIT);
 
     try {
-        await ncaWebSocketManager.connect();
+        await orRefused(ncaWebSocketManager.connect());
+        clearTimeout(limit);
+        watchForRefusal(stop);
 
-        const nonce = await fetchNonce();
-        const signature = await signData(nonce);
+        const nonce = await orRefused(fetchNonce());
+        const signature = await orRefused(signData(nonce));
         const userId = await sign(signature, nonce);
 
         setAuthStatus('Подпись подтверждена. Открываем личный кабинет…', 'success');
-        window.location.href = `/user/dashboard?user_id=${encodeURIComponent(userId)}`;
+        window.location.href = `/user/dashboard?user_id=${userId}`;
     } catch (error) {
         console.error('Ошибка аутентификации:', error);
-        const message = 'Не удалось войти через ЭЦП. Проверьте, что NCALayer запущен, и попробуйте снова.';
-        setAuthStatus(message, 'error');
-        emitToast(message, 'error');
+        if (quiet) {
+            setAuthStatus('');
+        } else {
+            const message = 'Не удалось войти через ЭЦП. Проверьте, что NCALayer запущен, и попробуйте снова.';
+            setAuthStatus(message, 'error');
+            document.dispatchEvent(new CustomEvent('docsign:toast', { detail: { message, type: 'error' } }));
+        }
     } finally {
+        clearTimeout(limit);
+        stop = null;
+        if (modal) modal.removeEventListener('hide.bs.modal', onHide);
         ncaWebSocketManager.disconnect();
-        document.querySelectorAll(ECP_SELECTOR).forEach((btn) => setButtonBusy(btn, false));
-        ecpInFlight = false;
-    }
-}
-
-/**
- * Kept for backwards compatibility with older templates that may still call it.
- * The eGov Mobile flow itself is driven by Bootstrap data-attributes and
- * egovmobile_auth.js.
- */
-export function handleEgovLogin() {
-    const modal = document.getElementById('egovSignModal');
-    if (modal && window.bootstrap?.Modal) {
-        window.bootstrap.Modal.getOrCreateInstance(modal).show();
+        buttons.forEach((button) => setButtonBusy(button, false));
     }
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll(ECP_SELECTOR).forEach((button) => {
-        if (button.dataset.ecpBound === '1') return;
-        button.dataset.ecpBound = '1';
-        button.addEventListener('click', handleEcpLogin);
-    });
+    document.querySelectorAll(ECP_SELECTOR).forEach((button) => button.addEventListener('click', handleEcpLogin));
 });

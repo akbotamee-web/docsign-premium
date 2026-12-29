@@ -5,7 +5,7 @@
  *   GET  /tariffs/api/check-auth          -> { user_id } | 401
  *   POST /tariffs/api/create-payment      -> { order_id }
  *   GET  https://nscomp.kz/checkord/{id}  -> paid flag
- *   POST /tariffs/api/update-subscription -> { order_id }
+ *   POST /tariffs/api/update-subscription <- { order_id, tariff_plan }
  *   Kaspi payment page: https://kaspi.kz/pay/NSCompany?service_id=6692&10661={order_id}
  *
  * UI notes: buttons use data-plan="Basic|Standart|Premium" (the API spelling
@@ -113,7 +113,7 @@ class TariffPaymentManager {
 
     async handlePaymentFlow(paymentData) {
         this.orderId = paymentData.order_id;
-        const paymentUrl = `https://kaspi.kz/pay/NSCompany?service_id=6692&10661=${encodeURIComponent(this.orderId)}`;
+        const paymentUrl = `https://kaspi.kz/pay/NSCompany?service_id=6692&10661=${this.orderId}`;
 
         if (this.isMobileDevice()) {
             window.location.href = paymentUrl;
@@ -205,19 +205,21 @@ class TariffPaymentManager {
     }
 
     async checkPaymentStatus() {
-        const response = await fetch(`https://nscomp.kz/checkord/${encodeURIComponent(this.orderId)}`, { cache: 'no-store' });
+        const response = await fetch(`https://nscomp.kz/checkord/${this.orderId}`);
         return await response.json();
     }
 
     async completePayment() {
         try {
-            const response = await fetch('/tariffs/api/update-subscription', {
+            await fetch('/tariffs/api/update-subscription', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 credentials: 'same-origin',
-                body: JSON.stringify({ order_id: this.orderId })
+                body: JSON.stringify({
+                    order_id: this.orderId,
+                    tariff_plan: this.selectedTariff
+                })
             });
-            if (!response.ok) throw new Error('Subscription update failed');
 
             this.stopPaymentFlow();
             this.showSuccess();
