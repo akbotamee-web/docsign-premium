@@ -1,0 +1,18 @@
+/* Type: Playfair Display – main headings and accent phrases; Onest – everything else. SIL Open Font License. */
+/* Local files only, all three are preloaded in <head>. Each holds Russian, Kazakh, basic Latin, punctuation and the tenge sign. */
+@font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 500; font-display: block; src: url('../fonts/playfair-display-500.woff2') format('woff2'); }
+@font-face { font-family: 'Playfair Display'; font-style: italic; font-weight: 500; font-display: block; src: url('../fonts/playfair-display-500-italic.woff2') format('woff2'); }
+@font-face { font-family: 'Onest'; font-style: normal; font-weight: 400 800; font-display: block; src: url('../fonts/onest.woff2') format('woff2'); }
+
+/* Reserve: fonts of the device itself, stretched to the same width and height, so nothing jumps if a file cannot be loaded. */
+@font-face { font-family: 'Playfair Reserve'; font-style: normal; src: local('Georgia'), local('Noto Serif'); size-adjust: 103.3%; ascent-override: 104.8%; descent-override: 24.3%; line-gap-override: 0%; }
+@font-face { font-family: 'Playfair Reserve'; font-style: italic; src: local('Georgia Italic'), local('Georgia-Italic'), local('Noto Serif Italic'); size-adjust: 96.7%; ascent-override: 111.9%; descent-override: 26%; line-gap-override: 0%; }
+@font-face { font-family: 'Onest Reserve'; font-weight: 400 599; src: local('Arial'), local('Roboto'); size-adjust: 103.7%; ascent-override: 93.5%; descent-override: 29.4%; line-gap-override: 0%; }
+@font-face { font-family: 'Onest Reserve'; font-weight: 600 800; src: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'); size-adjust: 98.6%; ascent-override: 98.4%; descent-override: 30.9%; line-gap-override: 0%; }
+
+:root {
+  --display-family: 'Playfair Display', 'Playfair Reserve'; --text-family: 'Onest', 'Onest Reserve';
+  --display-weight: 500; --display-tracking: -.018em; --display-leading: 1.06; --display-scale: 1.06; --accent-style: italic;
+  /* headings of cards, plans and steps, set in Onest */
+  --card-weight: 650; --card-tracking: -.032em; --card-leading: 1.14;
+}
