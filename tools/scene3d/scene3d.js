@@ -141,8 +141,9 @@ function openStudio() {
     return true;
 }
 
+// All seals of the page are the same object, so it is prepared once and only turned for each of them.
 const objects = {};
-async function prepare(id, kind) {
+async function prepare(kind) {
     const made = makers[kind](), scene = new Scene(), [l, r, t, b] = made.box;
     const camera = new OrthographicCamera(l, r, t, b, -900, 900);
     camera.position.z = 500;
@@ -153,14 +154,13 @@ async function prepare(id, kind) {
     rim.position.set(5, -3, 2);
     scene.add(sun, rim, made.group);
     await studio.renderer.compileAsync(scene, camera); // the graphics card stays free for the page meanwhile
-    objects[id] = { made, scene, camera };
+    return { made, scene, camera };
 }
 
 self.onmessage = async ({ data: { id, kind, turn: [x, y, z, roll] } }) => {
     try {
         if (!studio && !openStudio()) { giveUp(); return; }
-        if (!objects[id]) await prepare(id, kind);
-        const { made, scene, camera } = objects[id];
+        const { made, scene, camera } = await (objects[kind] = objects[kind] || prepare(kind));
         made.group.rotation.set(x, y, z);
         if (made.body) made.body.rotation.y = roll;
         studio.renderer.render(scene, camera);

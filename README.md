@@ -22,9 +22,9 @@ docsign-premium/
 │  │  ├─ sections-core.css     # Преимущества, Возможности (папка с вкладками)
 │  │  └─ sections-cta.css      # Безопасность, Тарифы, FAQ, финал, footer, страница тарифов
 │  ├─ js/
-│  │  ├─ main.js               # ЭЦП-вход (NCALayer) — сохранённый поток
+│  │  ├─ main.js               # ЭЦП-вход (NCALayer) — сохранённый поток, сообщения и ограничение ожидания
 │  │  ├─ ncalayer.js           # Формирование запроса на подпись
-│  │  ├─ ncaWebSocketManager.js# WebSocket к NCALayer (+ таймаут подключения)
+│  │  ├─ ncaWebSocketManager.js# WebSocket к NCALayer (файл действующего сайта)
 │  │  ├─ auth_service.js       # POST /get, POST /check
 │  │  ├─ egovmobile_auth.js    # GET /egovmobile/deeplink → QR (сохранённый поток)
 │  │  ├─ tariff_payment.js     # check-auth → create-payment → Kaspi/QR → update-subscription

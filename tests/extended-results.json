@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-29T05:48:54.510Z",
+  "date": "2026-12-29T08:11:17.123Z",
   "passed": 32,
   "total": 32,
   "results": [
@@ -106,12 +106,12 @@
     {
       "name": "payment QR modal opens after create-payment",
       "ok": true,
-      "detail": "{\"shown\":true,\"title\":\"Оплата тарифа\",\"lead\":\"Отсканируйте QR-код камерой телефона и подтвердите оплату в Kaspi.kz.\",\"imgAlt\":\"QR-код для оплаты через Kaspi.kz\",\"imgW\":164,\"imgH\":164,\"imgShown\":200,\"timer\":\"1:59\",\"fits\":true}"
+      "detail": "{\"shown\":true,\"title\":\"Оплата тарифа\",\"lead\":\"Отсканируйте QR-код камерой телефона и подтвердите оплату в Kaspi.kz.\",\"imgAlt\":\"QR-код для оплаты через Kaspi.kz\",\"imgW\":164,\"imgH\":164,\"imgShown\":200,\"timer\":\"2:00\",\"fits\":true}"
     },
     {
       "name": "payment modal: title, Kaspi lead, QR 200px, timer, fits viewport",
       "ok": true,
-      "detail": "{\"shown\":true,\"title\":\"Оплата тарифа\",\"lead\":\"Отсканируйте QR-код камерой телефона и подтвердите оплату в Kaspi.kz.\",\"imgAlt\":\"QR-код для оплаты через Kaspi.kz\",\"imgW\":164,\"imgH\":164,\"imgShown\":200,\"timer\":\"1:59\",\"fits\":true}"
+      "detail": "{\"shown\":true,\"title\":\"Оплата тарифа\",\"lead\":\"Отсканируйте QR-код камерой телефона и подтвердите оплату в Kaspi.kz.\",\"imgAlt\":\"QR-код для оплаты через Kaspi.kz\",\"imgW\":164,\"imgH\":164,\"imgShown\":200,\"timer\":\"2:00\",\"fits\":true}"
     },
     {
       "name": "create-payment POST body correct",
@@ -126,7 +126,7 @@
     {
       "name": "update-subscription POST body has order_id 777001",
       "ok": true,
-      "detail": "{\"order_id\":777001}"
+      "detail": "{\"order_id\":777001,\"tariff_plan\":\"Standart\"}"
     },
     {
       "name": "success toast shown",

@@ -5,6 +5,16 @@
     "detail": "upload,team,sign,done"
   },
   {
+    "name": "demo desktop: organizer + 4 invited, only example.com addresses",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "demo desktop: no overflow, no errors",
+    "ok": true,
+    "detail": ""
+  },
+  {
     "name": "demo tablet: upload → participants → method → signed",
     "ok": true,
     "detail": "upload,team,sign,done"
@@ -15,22 +25,12 @@
     "detail": "upload,team,sign,done"
   },
   {
-    "name": "demo desktop: organizer + 4 invited, only example.com addresses",
-    "ok": true,
-    "detail": ""
-  },
-  {
-    "name": "demo mobile: organizer + 4 invited, only example.com addresses",
-    "ok": true,
-    "detail": ""
-  },
-  {
     "name": "demo tablet: organizer + 4 invited, only example.com addresses",
     "ok": true,
     "detail": ""
   },
   {
-    "name": "demo desktop: no overflow, no errors",
+    "name": "demo mobile: organizer + 4 invited, only example.com addresses",
     "ok": true,
     "detail": ""
   },
@@ -41,6 +41,31 @@
   },
   {
     "name": "demo mobile: no overflow, no errors",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "tariffs: the column under the cursor lights up",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "tariffs: everything is visible after the scroll",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "tariffs: no overflow, no errors",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "/: 14 widths from 320 to 1920, nothing sticks out",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "/tariffs: 14 widths from 320 to 1920, nothing sticks out",
     "ok": true,
     "detail": ""
   },
@@ -151,31 +176,6 @@
   },
   {
     "name": "tablet 820: live 3D is not loaded",
-    "ok": true,
-    "detail": ""
-  },
-  {
-    "name": "tariffs: the column under the cursor lights up",
-    "ok": true,
-    "detail": ""
-  },
-  {
-    "name": "tariffs: everything is visible after the scroll",
-    "ok": true,
-    "detail": ""
-  },
-  {
-    "name": "tariffs: no overflow, no errors",
-    "ok": true,
-    "detail": ""
-  },
-  {
-    "name": "/: 14 widths from 320 to 1920, nothing sticks out",
-    "ok": true,
-    "detail": ""
-  },
-  {
-    "name": "/tariffs: 14 widths from 320 to 1920, nothing sticks out",
     "ok": true,
     "detail": ""
   },

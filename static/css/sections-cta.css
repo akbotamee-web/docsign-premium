@@ -158,7 +158,7 @@
 .faq-mark .flow { inset: 0; }
 .faq-mark__dot { position: absolute; left: 0; top: 0; width: 112px; height: 112px; margin: -56px 0 0 -56px; filter: drop-shadow(8px 16px 12px rgba(42, 15, 102, .5)); }
 .faq-mark__dot img, .faq-mark__dot canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.faq-card { position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: 14px 16px; width: min(100%, 470px); margin-top: auto; padding: 20px 22px; border-radius: 26px; background: linear-gradient(130deg, rgba(255, 255, 255, .86), rgba(244, 239, 249, .6)); box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px rgba(255, 255, 255, .6), 0 40px 60px -34px rgba(42, 15, 102, .7); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); }
+.faq-card { position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: 14px 16px; width: min(100%, 470px); margin-top: auto; padding: 20px 22px; border-radius: 26px; background: linear-gradient(130deg, rgba(255, 255, 255, .86), rgba(244, 239, 249, .6)); box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px rgba(255, 255, 255, .6), 0 40px 60px -34px rgba(42, 15, 102, .7); }
 .faq-card__icon { display: grid; place-items: center; width: 52px; height: 52px; flex: none; border-radius: 17px; color: #fff; background: var(--grad-violet); }
 .faq-card__icon .icon { width: 25px; height: 25px; }
 .faq-card > div { flex: 1 1 200px; }

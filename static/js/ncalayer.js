@@ -23,40 +23,20 @@ export async function signData(base64data) {
             }
         };
 
-        let settled = false;
-        let timer = null;
-        const finish = (callback, value) => {
-            if (settled) return;
-            settled = true;
-            if (timer) clearTimeout(timer);
-            callback(value);
-        };
-
         const messageHandler = (data) => {
             try {
                 const response = JSON.parse(data);
                 if (response.body && response.body.result) {
-                    finish(resolve, response.body.result[0]);
+                    ncaWebSocketManager.onMessage(messageHandler);
+                    resolve(response.body.result[0]);
                 }
             } catch (error) {
-                finish(reject, error);
+                reject(error);
             }
         };
 
-        // NCALayer may accept the WebSocket but never answer (locked key store, closed
-        // dialog, wrong port owner). Do not leave the user on an endless spinner.
-        timer = setTimeout(() => {
-            finish(reject, new Error('NCALayer не ответил вовремя. Запустите NCALayer и попробуйте снова.'));
-        }, 90000);
-
         ncaWebSocketManager.onMessage(messageHandler);
-        ncaWebSocketManager.onClose(() => {
-            finish(reject, new Error('Соединение с NCALayer закрыто до подтверждения подписи.'));
-        });
-        try {
-            ncaWebSocketManager.send(message);
-        } catch (error) {
-            finish(reject, error);
-        }
+        ncaWebSocketManager.send(message);
     });
 }
+

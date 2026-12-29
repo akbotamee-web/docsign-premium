@@ -142,7 +142,8 @@ const plain = async (label, options, prepare) => {
   for (const url of ['/', '/tariffs']) {
     const { page, errors, close } = await open(url, { viewport: { width: 1440, height: 900 }, ...options }, prepare);
     await through(page);
-    const left = await unseen(page);
+    let left = await unseen(page); // sections fade in for up to a second: what counts is that nothing stays hidden
+    for (let i = 0; i < 20 && left.length; i++) { await sleep(200); left = await unseen(page); }
     check(`${label} ${url}: the finished picture, nothing hidden`, left.length === 0 && !errors.filter((e) => !/Failed to load resource|ERR_FAILED/.test(e)).length, [...left.slice(0, 6), ...errors].join(' | '));
     if (url === '/') check(`${label}: headings are whole, no page turns`, await page.evaluate(() => { document.getElementById('ftab-4').click(); return !document.querySelector('.rise') && !document.querySelector('.folder__turn') && !document.getElementById('fpanel-4').hidden; }));
     await close();

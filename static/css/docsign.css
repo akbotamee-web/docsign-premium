@@ -152,8 +152,6 @@ p { text-wrap: pretty; }
   background: rgba(255, 255, 255, .52);
   border: 1px solid rgba(255, 255, 255, .85);
   box-shadow: 0 10px 26px -16px rgba(42, 15, 102, .42), inset 0 1px 0 #fff;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
 }
 .eyebrow::before {
   content: ''; width: 7px; height: 7px; border-radius: 50%;
@@ -231,7 +229,6 @@ p { text-wrap: pretty; }
   background: rgba(255, 255, 255, .34);
   border-color: rgba(42, 15, 102, .2);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7);
-  backdrop-filter: blur(10px);
 }
 .btn--outline:hover { color: #faf7f6; background: var(--violet-800); border-color: var(--violet-800); transform: translateY(-2px); box-shadow: 0 16px 30px -16px rgba(42, 15, 102, .65); }
 
@@ -248,7 +245,6 @@ p { text-wrap: pretty; }
   background: rgba(242, 237, 250, .09);
   border-color: rgba(242, 237, 250, .28);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16);
-  backdrop-filter: blur(12px);
 }
 .btn--glass:hover { background: rgba(242, 237, 250, .18); border-color: rgba(242, 237, 250, .5); transform: translateY(-2px); box-shadow: 0 14px 30px -16px rgba(0, 0, 0, .5), 0 0 26px rgba(205, 194, 250, .18); }
 
@@ -393,7 +389,6 @@ p { text-wrap: pretty; }
   display: inline-flex; align-items: center; gap: 11px; padding: 9px 17px 9px 11px;
   border-radius: 999px; background: linear-gradient(135deg, rgba(255, 255, 255, .66), rgba(245, 241, 248, .42));
   border: 1px solid rgba(255, 255, 255, .86); box-shadow: 0 18px 36px -24px rgba(42, 15, 102, .45), inset 0 1px 0 #fff;
-  backdrop-filter: blur(14px);
 }
 .hero-reliability__icon {
   display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; flex: none;
@@ -450,7 +445,6 @@ p { text-wrap: pretty; }
 .glass-slab {
   position: absolute; border: 1.5px solid rgba(245, 241, 248, .55); overflow: hidden;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .68), inset 0 -22px 40px rgba(26, 10, 67, .28), 0 52px 70px -28px rgba(16, 5, 43, .7), 0 0 64px rgba(74, 34, 212, .34);
-  backdrop-filter: blur(9px) saturate(135%); -webkit-backdrop-filter: blur(9px) saturate(135%);
 }
 .glass-slab::before {
   content: ''; position: absolute; inset: 0;
@@ -547,7 +541,7 @@ p { text-wrap: pretty; }
 .art-paper, .art-slab { perspective: 1400px; }
 .paper-float, .paper-press { position: absolute; inset: 0; transform-style: preserve-3d; }
 .pen-svg-wrap { width: 100%; height: 100%; }
-.paper-glare { position: absolute; inset: -40%; pointer-events: none; background: radial-gradient(closest-side at 44% 34%, rgba(255, 255, 255, .85), rgba(255, 255, 255, 0) 62%); mix-blend-mode: soft-light; }
+.paper-glare { position: absolute; inset: -40%; pointer-events: none; background: radial-gradient(closest-side at 44% 34%, rgba(255, 255, 255, .24), rgba(255, 255, 255, 0) 62%); will-change: transform; } /* its own layer without blending: otherwise the whole document is painted again on every move of the mouse */
 
 /* Try to sign: the ink layer covers the lower part of the sheet */
 .paper-ink { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 38%; pointer-events: auto; cursor: crosshair; }
@@ -588,7 +582,6 @@ p { text-wrap: pretty; }
   border-radius: 24px; border: 1px solid rgba(255, 255, 255, .62);
   background: linear-gradient(145deg, rgba(255, 255, 255, .44) 0%, rgba(250, 247, 246, .22) 40%, rgba(74, 34, 212, .19) 100%);
   box-shadow: 0 26px 38px -18px rgba(27, 10, 69, .58), inset 0 1px 0 rgba(255, 255, 255, .86), inset 0 -12px 20px rgba(42, 15, 104, .22), 0 0 0 1px rgba(255, 255, 255, .08);
-  backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%);
   position: relative; overflow: hidden;
 }
 .glass-tile::before {
@@ -628,10 +621,9 @@ p { text-wrap: pretty; }
   position: absolute; right: -.5%; bottom: 1%; z-index: 10;
   display: flex; align-items: center; gap: 10px; padding: 11px 17px 11px 11px;
   border-radius: 20px; max-width: 250px;
-  background: linear-gradient(140deg, rgba(255, 252, 251, .92), rgba(241, 236, 250, .72));
+  background: linear-gradient(140deg, rgba(255, 252, 251, .95), rgba(241, 236, 250, .86));
   border: 1px solid rgba(255, 255, 255, .94);
   box-shadow: 0 22px 42px -20px rgba(33, 12, 81, .55), inset 0 1px 0 #fff;
-  backdrop-filter: blur(18px) saturate(140%);
   color: var(--violet-800);
 }
 .security-pill__icon {
