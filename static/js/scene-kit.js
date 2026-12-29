@@ -306,58 +306,63 @@
     /*  Real 3D                                                            */
     /* ------------------------------------------------------------------ */
     // Phones, slow graphics, "save data" and reduced motion keep the ready-made pictures of the same objects.
-    function can3D() {
-        if (reduced || !finePointer || !window.gsap || (navigator.connection && navigator.connection.saveData)) return false;
-        try {
-            return !!document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true });
-        } catch (error) {
-            return false;
-        }
+    // Everything heavy happens in a worker: the page neither waits for the graphics card nor stops while the objects are prepared.
+    const can3D = !reduced && finePointer && Boolean(window.gsap && window.Worker && window.OffscreenCanvas && window.ImageBitmapRenderingContext)
+        && !(navigator.connection && navigator.connection.saveData);
+    const objects = [];
+    let worker = null;
+    function stop3D() {
+        worker.terminate();
+        worker = null;
+        objects.forEach((object) => object.drop());
     }
-    let promise = null;
-    function load3D() {
-        promise = promise || new Promise((resolve, reject) => {
-            if (!can3D()) { reject(new Error('3D is off')); return; }
-            const start = () => (window.requestIdleCallback || window.setTimeout)(() => {
-                const script = document.createElement('script');
-                script.src = 'static/js/scene3d.js';
-                script.onload = () => resolve(window.DocSign3D);
-                script.onerror = reject;
-                document.head.append(script);
-            });
-            if (document.readyState === 'complete') start();
-            else window.addEventListener('load', start, { once: true });
+    // The first screen calls this when its opening is over; pages without it start by themselves.
+    let started = false;
+    function start3D() {
+        if (started || !objects.length) return;
+        started = true;
+        (window.requestIdleCallback || window.setTimeout)(() => {
+            worker = new Worker('static/js/scene3d.js');
+            worker.onmessage = ({ data }) => { if (data.failed) stop3D(); else objects[data.id].show(data.bitmap); };
+            worker.onerror = stop3D;
         });
-        return promise;
     }
-
-    // the objects are prepared one by one in spare moments, so the page never stutters
-    let queue = Promise.resolve();
-    const nextIdle = (lib) => {
-        queue = queue.then(() => new Promise((done) => (window.requestIdleCallback || window.setTimeout)(done, { timeout: 1500 })));
-        return queue.then(() => lib);
-    };
+    if (!document.querySelector('.hero-stage')) window.addEventListener('load', start3D, { once: true });
 
     // Swaps a picture for the live object as soon as it is ready. Returns its angles, usable at once.
     function object3D(holder, kind) {
-        const image = holder.querySelector('img');
         const turn = { x: 0, y: 0, z: 0, roll: 0 };
-        load3D().then(nextIdle).then((lib) => {
-            const canvas = document.createElement('canvas');
-            image.after(canvas);
-            const live = lib.mount(canvas, kind);
-            let seen = false;
-            new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; }, { rootMargin: '120px' }).observe(holder);
-            const draw = () => { Object.assign(live.turn, turn); live.draw(); };
-            draw();
-            image.style.opacity = 0;
-            window.gsap.ticker.add(() => { if (seen) draw(); });
-        }).catch(() => {});
+        if (!can3D) return turn;
+        const image = holder.querySelector('img'), canvas = document.createElement('canvas'), id = objects.length;
+        let screen = null, seen = false, busy = false, asked = '';
+        objects.push({
+            show(bitmap) {
+                if (!screen) {
+                    canvas.width = bitmap.width;
+                    canvas.height = bitmap.height;
+                    screen = canvas.getContext('bitmaprenderer');
+                    image.after(canvas);
+                    image.style.opacity = 0;
+                }
+                screen.transferFromImageBitmap(bitmap);
+                busy = false;
+            },
+            drop() { canvas.remove(); image.style.opacity = ''; },
+        });
+        new IntersectionObserver((entries) => { seen = entries[entries.length - 1].isIntersecting; }, { rootMargin: '120px' }).observe(holder);
+        window.gsap.ticker.add(() => {
+            if (!worker || !seen || busy) return;
+            const angles = [turn.x, turn.y, turn.z, turn.roll].map((v) => Number(v.toFixed(3))), key = angles.join();
+            if (key === asked) return;
+            asked = key;
+            busy = true;
+            worker.postMessage({ id, kind, turn: angles });
+        });
         return turn;
     }
 
     // the browser moves simple things with the scroll by itself, without scripts (end of docsign.css)
     const scrollInCss = Boolean(window.CSS && CSS.supports('animation-timeline: view()'));
 
-    window.DocSignKit = { ribbon, object3D, once, onCalm, scrollInCss, reduced, finePointer };
+    window.DocSignKit = { ribbon, object3D, start3D, once, onCalm, scrollInCss, reduced, finePointer };
 })();

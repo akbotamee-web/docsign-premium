@@ -532,6 +532,18 @@ p { text-wrap: pretty; }
 
 /* Depth: hero-scene.js moves these layers */
 .hero-motion .hero-copy .hero-anim, .hero-motion .hero-stage { opacity: 0; }
+/* Order of the opening: the page with its background, then the scene once unseen, then the motion (hero-scene.js).
+   Nothing is shown and hidden again. If the script never comes, everything appears by itself after 4 s. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .hero:not([data-opening]) .hero-stage { visibility: hidden; animation: sceneAnyway 0s 4s forwards; }
+  .js .hero:not([data-opening]) .hero-anim { opacity: 0; animation: textAnyway 0s 4s forwards; }
+}
+@keyframes sceneAnyway { to { visibility: visible; } }
+@keyframes textAnyway { to { opacity: 1; } }
+.hero[data-opening="wait"] .hero-stage { visibility: hidden; }
+.hero[data-opening="draw"] .hero-stage { opacity: .01 !important; }
+.hero[data-opening="draw"] .hero-stage > :not(.is-drawn) { visibility: hidden; }
+.hero[data-opening="draw"] :is(.podium-float, .slab-float, .paper-float, .pen-svg-wrap, .tile-float, .security-pill) { opacity: 1 !important; }
 .art-paper, .art-slab { perspective: 1400px; }
 .paper-float, .paper-press { position: absolute; inset: 0; transform-style: preserve-3d; }
 .pen-svg-wrap { width: 100%; height: 100%; }
