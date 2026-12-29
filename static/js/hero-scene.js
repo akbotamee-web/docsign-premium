@@ -108,13 +108,13 @@
     const button = $('[data-hero-sign]');
     const label = $('[data-hero-sign-label]');
     const pen = ink.getContext('2d');
-    let intro = null, stroke = null, timer = 0, drawn = 0, level = () => {};
+    let intro = null, stroke = null, timer = 0, drawn = 0, level = () => {}, endOpening = () => {};
 
     const setState = (state, text) => { stage.dataset.sign = state; label.textContent = text; };
 
     function begin() {
         window.clearTimeout(timer);
-        if (intro) intro.progress(1); // signing early simply finishes the opening
+        endOpening(); // signing early simply finishes the opening
         const k = 2.5;
         ink.width = ink.offsetWidth * k;
         ink.height = ink.offsetHeight * k;
@@ -176,7 +176,7 @@
         else timer = window.setTimeout(finish, 0);
     });
 
-    if (!gsap) return;
+    if (!gsap) { hero.dataset.opening = 'still'; return; }
 
     /* ------------------------------------------------------------------ */
     /*  Opening                                                            */
@@ -187,25 +187,51 @@
     const swoosh = $('.title-swoosh path'), swooshLength = swoosh.getTotalLength();
     gsap.set(swoosh, { strokeDasharray: swooshLength, strokeDashoffset: swooshLength, opacity: 0 });
 
-    intro = gsap.timeline({ defaults: { ease: 'power3.out' }, onComplete: () => { intro = null; } })
-        .to(ribbon, { grow: 1, duration: 2, ease: 'power2.inOut' }, 0)
-        .fromTo('.hero-copy .hero-anim:not(.hero-title)', { y: 26 }, { opacity: 1, y: 0, duration: .9, stagger: .12 }, .1)
+    // The scene is costly to draw for the very first time, and the browser stands still meanwhile. So the opening goes in turns:
+    // the page with its background, the words, the scene once unseen while nothing moves (docsign.css), the scene in motion, live 3D.
+    const words = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } })
+        .fromTo('.hero-copy .hero-anim:not(.hero-title)', { y: 26 }, { opacity: 1, y: 0, duration: .9, stagger: .1 }, 0)
         .set('.hero-title', { opacity: 1, y: 0 }, 0)
         .fromTo('.hero-title__line, .hero-title__accent', { y: '.55em', rotationX: -62, opacity: 0, transformPerspective: 700, transformOrigin: '0 100%' },
-            { y: 0, rotationX: 0, opacity: 1, duration: 1.05, stagger: .12, clearProps: 'transform' }, .15)
-        .set(swoosh, { opacity: 1 }, 1.02)
-        .to(swoosh, { strokeDashoffset: 0, duration: .9, ease: 'power2.inOut' }, 1)
-        .set(stage, { opacity: 1 }, .2)
-        .fromTo('.podium-float', { y: 70, scale: .8, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 1.1 }, .25)
-        .fromTo('.slab-float', { y: 130, rotationX: -50, opacity: 0 }, { y: 0, rotationX: 0, opacity: 1, duration: 1.3 }, .4)
-        .fromTo('.paper-float', { y: 190, rotationX: -72, rotationY: 34, opacity: 0 }, { y: 0, rotationX: 0, rotationY: 0, duration: 1.5 }, .5)
-        .to('.paper-float', { opacity: 1, duration: .35, ease: 'none' }, .5)
-        .fromTo('.pen-svg-wrap', { x: 90, y: -60, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 1 }, .9)
-        .fromTo('.tile-float', { scale: .3, opacity: 0 }, { scale: 1, opacity: 1, duration: .8, stagger: .12, ease: 'back.out(1.6)' }, 1.1)
-        .fromTo('.security-pill', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .8 }, 1.4)
-        .add(writeSignature(), 1.55)
-        .add(penHome, 3.5)
-        .add(strike(), 3.45);
+            { y: 0, rotationX: 0, opacity: 1, duration: 1.05, stagger: .1, clearProps: 'transform' }, 0)
+        .add(prepare, .9)
+        .set(swoosh, { opacity: 1 }, .94)
+        .to(swoosh, { strokeDashoffset: 0, duration: .9, ease: 'power2.inOut' }, .92);
+
+    intro = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' }, onComplete: () => { intro = null; kit.start3D(); } })
+        .to(ribbon, { grow: 1, duration: 2, ease: 'power2.inOut' }, 0)
+        .set(stage, { opacity: 1 }, 0)
+        .fromTo('.podium-float', { y: 70, scale: .8, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 1.1 }, 0)
+        .fromTo('.slab-float', { y: 130, rotationX: -50, opacity: 0 }, { y: 0, rotationX: 0, opacity: 1, duration: 1.3 }, .15)
+        .fromTo('.paper-float', { y: 190, rotationX: -72, rotationY: 34, opacity: 0 }, { y: 0, rotationX: 0, rotationY: 0, duration: 1.5 }, .25)
+        .to('.paper-float', { opacity: 1, duration: .35, ease: 'none' }, .25)
+        .fromTo('.pen-svg-wrap', { x: 90, y: -60, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 1 }, .65)
+        .fromTo('.tile-float', { scale: .3, opacity: 0 }, { scale: 1, opacity: 1, duration: .8, stagger: .12, ease: 'back.out(1.6)' }, .85)
+        .fromTo('.security-pill', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .8 }, 1.15)
+        .add(writeSignature(), 1.3)
+        .add(penHome, 3.25)
+        .add(strike(), 3.2);
+
+    const frames = (count, run) => window.requestAnimationFrame(() => (count > 1 ? frames(count - 1, run) : run()));
+    const showScene = () => { hero.dataset.opening = 'play'; };
+    function prepare() {
+        if (!intro) return;
+        hero.dataset.opening = 'draw';
+        const parts = [...stage.children]; // one by one, so the page can be scrolled in between
+        const next = () => {
+            if (parts.length) { parts.shift().classList.add('is-drawn'); frames(1, next); return; }
+            frames(1, () => { showScene(); if (intro) intro.play(); });
+        };
+        next();
+    }
+    endOpening = () => {
+        if (!intro) return;
+        words.progress(1, true);
+        showScene();
+        intro.progress(1);
+    };
+    hero.dataset.opening = 'wait';
+    frames(2, () => words.play());
 
     /* ------------------------------------------------------------------ */
     /*  2. Depth and cursor                                                */
@@ -270,7 +296,7 @@
             .to('.hero-copy', { opacity: 0, duration: .5 }, .4);
     }
     kit.onCalm(() => {
-        if (intro) intro.progress(1);
+        endOpening();
         if (!leaving) return;
         leaving.scrollTrigger.kill();
         leaving.progress(0).kill();

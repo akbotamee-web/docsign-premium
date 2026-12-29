@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-29T06:05:52.052Z",
+  "date": "2026-12-29T06:43:40.781Z",
   "passed": 113,
   "total": 113,
   "results": [
@@ -551,7 +551,7 @@
     {
       "name": "full ECP flow: POST /check issued with signature + nonce",
       "ok": true,
-      "detail": "{\"signature\":\"MOCK-CMS-SIGNATURE\",\"nonce\":\"AQivKl2m8/wxjjQM8ovQihz6uU9/D6GQ\"}"
+      "detail": "{\"signature\":\"MOCK-CMS-SIGNATURE\",\"nonce\":\"iOzXB4zWxns7uJHFRJq2YVIPh6b+udml\"}"
     },
     {
       "name": "full ECP flow: redirected to /user/dashboard?user_id=4242",

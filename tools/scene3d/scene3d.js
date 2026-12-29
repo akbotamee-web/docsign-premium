@@ -1,6 +1,6 @@
 // Wax seal and pen as real 3D objects. Source of static/js/scene3d.js:
 //   npm i three esbuild
-//   npx esbuild scene3d.js --bundle --minify --format=iife --global-name=DocSign3D --outfile=../../static/js/scene3d.js
+//   npx esbuild scene3d.js --bundle --minify --format=iife --outfile=../../static/js/scene3d.js
 // Every object draws straight to its own canvas: copying between canvases costs more than drawing.
 import {
     ACESFilmicToneMapping, BoxGeometry, BufferAttribute, BufferGeometry, Color, CylinderGeometry, DirectionalLight,
@@ -120,54 +120,53 @@ function makePen() {
 
 const makers = { seal: makeSeal, pen: makePen };
 
+// This file runs in a worker: preparing the shaders takes most of a second and must never hold up the page.
+// in:  { id, kind, turn: [x, y, z, roll] } in radians      out: { id, bitmap } or { failed: true }
 // One WebGL context for all objects: every extra context costs a lot of video memory.
-// The finished picture is handed over to the page canvas without copying.
-let shared = null;
-function studio(width, height) {
-    if (!shared) {
-        const canvas = window.OffscreenCanvas ? new OffscreenCanvas(width, height) : document.createElement('canvas');
-        const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
-        renderer.toneMapping = ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.12;
-        renderer.outputColorSpace = SRGBColorSpace;
-        shared = { canvas, renderer, light: studioLight(renderer), width: 0, height: 0 };
-    }
-    if (shared.width !== width || shared.height !== height) {
-        shared.renderer.setSize(width, height, false);
-        Object.assign(shared, { width, height });
-    }
-    return shared;
+const SIZE = 384;
+const giveUp = () => { self.postMessage({ failed: true }); self.close(); };
+let studio = null;
+function openStudio() {
+    const canvas = new OffscreenCanvas(SIZE, SIZE);
+    // slow graphics get no context: the page keeps its pictures
+    const context = canvas.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true });
+    if (!context) return false;
+    canvas.addEventListener('webglcontextlost', giveUp);
+    const renderer = new WebGLRenderer({ canvas, context, alpha: true, antialias: true });
+    renderer.setSize(SIZE, SIZE, false);
+    renderer.toneMapping = ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.12;
+    renderer.outputColorSpace = SRGBColorSpace;
+    studio = { canvas, renderer, light: studioLight(renderer) };
+    return true;
 }
 
-// Turns a <canvas> into a live 3D object. turn = { x, y, z, roll } in radians, set from outside.
-export function mount(canvas, kind, width = 384, height = 384) {
+const objects = {};
+async function prepare(id, kind) {
     const made = makers[kind](), scene = new Scene(), [l, r, t, b] = made.box;
     const camera = new OrthographicCamera(l, r, t, b, -900, 900);
     camera.position.z = 500;
-    scene.environment = studio(width, height).light;
+    scene.environment = studio.light;
     const sun = new DirectionalLight('#fff6ef', 2.1);
     sun.position.set(-3, 5, 6);
     const rim = new DirectionalLight('#a894ff', 1.1);
     rim.position.set(5, -3, 2);
     scene.add(sun, rim, made.group);
-    canvas.width = width;
-    canvas.height = height;
-    const flat = shared.canvas.transferToImageBitmap ? null : canvas.getContext('2d');
-    const direct = flat ? null : canvas.getContext('bitmaprenderer');
-    const turn = { x: 0, y: 0, z: 0, roll: 0 };
-    let drawn = '';
-    return {
-        turn,
-        draw() {
-            const key = [turn.x, turn.y, turn.z, turn.roll].map((v) => v.toFixed(3)).join();
-            if (key === drawn) return;
-            drawn = key;
-            const at = studio(width, height);
-            made.group.rotation.set(turn.x, turn.y, turn.z);
-            if (made.body) made.body.rotation.y = turn.roll;
-            at.renderer.render(scene, camera);
-            if (direct) direct.transferFromImageBitmap(at.canvas.transferToImageBitmap());
-            else { flat.clearRect(0, 0, width, height); flat.drawImage(at.canvas, 0, 0); }
-        },
-    };
+    await studio.renderer.compileAsync(scene, camera); // the graphics card stays free for the page meanwhile
+    objects[id] = { made, scene, camera };
 }
+
+self.onmessage = async ({ data: { id, kind, turn: [x, y, z, roll] } }) => {
+    try {
+        if (!studio && !openStudio()) { giveUp(); return; }
+        if (!objects[id]) await prepare(id, kind);
+        const { made, scene, camera } = objects[id];
+        made.group.rotation.set(x, y, z);
+        if (made.body) made.body.rotation.y = roll;
+        studio.renderer.render(scene, camera);
+        const bitmap = studio.canvas.transferToImageBitmap();
+        self.postMessage({ id, bitmap }, [bitmap]);
+    } catch (error) {
+        giveUp();
+    }
+};

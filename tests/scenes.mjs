@@ -121,7 +121,7 @@ const narrow = async (label, width, height) => {
   await sleep(2600);
   check(`${label}: tabs work by touch`, await page.evaluate(() => !document.getElementById('fpanel-2').hidden && !document.querySelector('.folder__turn')));
   check(`${label}: the page is exactly as wide as the screen, no errors`, before === width && await overflow(page) <= 0 && !errors.length, `${before} ${errors.join(' | ')}`);
-  check(`${label}: live 3D is not loaded`, await page.evaluate(() => !document.querySelector('script[src*="scene3d"]')));
+  check(`${label}: live 3D is not loaded`, await page.evaluate(() => !performance.getEntriesByType('resource').some((r) => r.name.includes('scene3d'))));
   await close();
 };
 
