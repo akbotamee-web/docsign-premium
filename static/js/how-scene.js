@@ -118,6 +118,7 @@
             .fromTo(device, { x: n(wide ? 260 : 120), y: n(wide ? 120 : 40), z: 260, rotationY: -78, rotationZ: 14 }, { x: 0, y: 0, z: 90, rotationY: wide ? -20 : -14, rotationZ: 3, duration: 1.2, ease: 'power3.out' }, 8.4)
             .to(device, { autoAlpha: 1, duration: .2, ease: 'none' }, 8.4)
             .to(device, { rotationY: wide ? -12 : -8, duration: 1.4, ease: 'none' }, 9.6)
+            .fromTo('.demo-spinner', { rotation: 0 }, { rotation: 900, duration: 2.35, ease: 'none' }, 9.45)
             .fromTo('.how-key__pass i', { scale: 0 }, { scale: 1, duration: .12, stagger: .09, ease: 'back.out(2)' }, 9.3);
         press('.how-phone__btn', 10.15);
         tl.fromTo('.how-ok', { opacity: 0 }, { opacity: 1, duration: .25 }, 10.35)
@@ -147,17 +148,6 @@
         steps.forEach((step, i) => step.classList.toggle('is-active', i === active));
     };
 
-    // seal hits the paper: the ribbon behind gets the wave
-    function waves(tl, ribbon) {
-        let before = 0;
-        return () => {
-            const time = tl.time();
-            if (ribbon && before < 12.8 && time >= 12.8) ribbon.waves.push(performance.now() / 1000);
-            before = time;
-            mark(time);
-        };
-    }
-
     const media = gsap.matchMedia();
 
     /* ------------------------------------------------------------------ */
@@ -171,9 +161,10 @@
             canvas: $('.how-ribbon'),
             shade: $('.how-ribbon-shadow'),
             wave: .5,
-            threads: [[1.9, .12, .2], [-2.1, .1, .7]],
+            threads: [[1.9, .2, .5], [-2.1, .7, .84]],
             steps: 24,
-            gap: 28,
+            twist: 1.2,
+            hidden: true,
             measure() {
                 const box = $('.how-light'), w = box.offsetWidth, h = box.offsetHeight, top = h - stage.offsetHeight, s = stage.offsetHeight;
                 // continues the ribbon of the hero, goes behind the window and comes out on the other side
@@ -186,8 +177,6 @@
         }));
 
         const tl = build(true);
-        const watch = waves(tl, ribbon);
-        ribbon.grow = 0;
 
         // The sheet comes from beside the heading: the same document as in the hero.
         const sheet = $('.how-sheet'), copy = $('.how-copy');
@@ -205,8 +194,8 @@
         const run = gsap.timeline({
             scrollTrigger: { trigger: track, start: `top ${HEADER}px`, end: 'bottom bottom', scrub: .55, invalidateOnRefresh: true },
         });
-        run.fromTo(tl, { time: 0 }, { time: END, duration: 1, ease: 'none', onUpdate: watch, immediateRender: false }, 0)
-            .to(ribbon, { grow: 1, scroll: .8, duration: 1, ease: 'none' }, 0);
+        run.fromTo(tl, { time: 0 }, { time: END, duration: 1, ease: 'none', onUpdate: () => mark(tl.time()), immediateRender: false }, 0)
+            .to(ribbon, { grow: 1, duration: 1, ease: 'none' }, 0);
         tl.time(0);
         mark(0);
         window.DocSignHow = tl; // for tests
@@ -345,5 +334,13 @@
             [...clicks, ...methods].forEach((off) => off());
             tl.revert();
         };
+    });
+
+    // "reduce motion" was switched on: back to the finished, signed state
+    kit.onCalm(() => {
+        media.revert();
+        threads.innerHTML = '';
+        section.classList.remove('how--live');
+        delete window.DocSignHow;
     });
 })();

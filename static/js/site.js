@@ -59,19 +59,15 @@
         const nav = document.getElementById('mobileNav');
         const toggle = document.getElementById('navToggle');
 
+        const barInCss = Boolean(window.CSS && CSS.supports('animation-timeline: scroll()')) && !reduceMotion;
         let ticking = false;
+        let scrolled = null, spied = null; // the page is touched only when something really changes
         const sections = Array.from(document.querySelectorAll('[data-spy]'));
         const spyLinks = Array.from(document.querySelectorAll('[data-spy-link]'));
 
         const updateOnScroll = () => {
             const y = window.scrollY || window.pageYOffset;
-            if (header) header.classList.toggle('is-scrolled', y > 18);
-
-            if (progress) {
-                const max = document.documentElement.scrollHeight - window.innerHeight;
-                const ratio = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
-                progress.style.transform = `scaleX(${ratio})`;
-            }
+            const max = document.documentElement.scrollHeight - window.innerHeight;
 
             if (sections.length && spyLinks.length) {
                 const anchor = y + Math.min(window.innerHeight * 0.36, 300);
@@ -80,12 +76,19 @@
                     if (section.offsetTop <= anchor) current = section.id;
                 });
                 if (y < 120) current = '';
-                spyLinks.forEach((link) => {
+                if (current !== spied) spyLinks.forEach((link) => {
                     const active = current && link.getAttribute('href') === `#${current}`;
                     link.classList.toggle('is-active', Boolean(active));
                     if (active) link.setAttribute('aria-current', 'location');
                     else link.removeAttribute('aria-current');
                 });
+                spied = current;
+            }
+
+            if (progress && !barInCss) progress.style.transform = `scaleX(${max > 0 ? Math.min(1, Math.max(0, y / max)) : 0})`;
+            if (header && scrolled !== y > 18) {
+                scrolled = y > 18;
+                header.classList.toggle('is-scrolled', scrolled);
             }
             ticking = false;
         };
@@ -183,23 +186,13 @@
             if (!items.length) return;
             items.forEach((item) => bound.add(item));
             gsap.set(items, { y: 36, autoAlpha: 0 });
-            window.ScrollTrigger.create({
-                trigger: group,
-                start: group.closest('.hero') ? 'top 99%' : 'top 84%',
-                once: true,
-                onEnter: () => gsap.to(items, { y: 0, autoAlpha: 1, duration: 0.85, stagger: 0.1, ease: 'power3.out', clearProps: 'transform' }),
-            });
+            window.DocSignKit.once(group, group.closest('.hero') ? .99 : .84, () => gsap.to(items, { y: 0, autoAlpha: 1, duration: 0.85, stagger: 0.1, ease: 'power3.out', clearProps: 'transform' }));
         });
 
         gsap.utils.toArray('[data-reveal]').forEach((el) => {
             if (bound.has(el) || el.dataset.reveal === 'own') return; // 'own': the scene of the section shows it
             gsap.set(el, { y: 32, autoAlpha: 0 });
-            window.ScrollTrigger.create({
-                trigger: el,
-                start: el.closest('.hero') ? 'top 99%' : 'top 88%',
-                once: true,
-                onEnter: () => gsap.to(el, { y: 0, autoAlpha: 1, duration: 0.85, ease: 'power3.out', clearProps: 'transform' }),
-            });
+            window.DocSignKit.once(el, el.closest('.hero') ? .99 : .88, () => gsap.to(el, { y: 0, autoAlpha: 1, duration: 0.85, ease: 'power3.out', clearProps: 'transform' }));
         });
 
         // Counters (hero trust stat and benefits).
@@ -250,20 +243,6 @@
     }
 
     /* ------------------------------------------------------------------ */
-    /*  Hover glow for cards                                               */
-    /* ------------------------------------------------------------------ */
-    function initGlowCards() {
-        if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-        document.querySelectorAll('.glow-card').forEach((card) => {
-            card.addEventListener('pointermove', (event) => {
-                const rect = card.getBoundingClientRect();
-                card.style.setProperty('--mx', `${event.clientX - rect.left}px`);
-                card.style.setProperty('--my', `${event.clientY - rect.top}px`);
-            });
-        });
-    }
-
-    /* ------------------------------------------------------------------ */
     /*  Feature tabs                                                       */
     /* ------------------------------------------------------------------ */
     function initFeatureTabs() {
@@ -291,7 +270,6 @@
             if (focus) nextTab.focus();
             if (from && to && from !== to) tablist.dispatchEvent(new CustomEvent('docsign:turned', { detail: { to } }));
         };
-        window.DocSignUI.openTab = activate;
 
         tabs.forEach((tab) => {
             tab.addEventListener('click', () => activate(tab));
@@ -421,7 +399,6 @@
     function boot() {
         initHeader();
         initScrollMotion();
-        initGlowCards();
         initFeatureTabs();
         initFaq();
         initLegacyLinks();

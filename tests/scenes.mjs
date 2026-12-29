@@ -41,6 +41,10 @@ const unseen = (page) => page.evaluate(() => [...document.querySelectorAll('[dat
   .filter((el) => { let v = 1; for (let n = el; n && n !== document.body; n = n.parentElement) { const c = getComputedStyle(n); v *= +c.opacity; if (c.visibility === 'hidden' && n === el) v = 0; } return v < 0.95; })
   .map((el) => el.className.toString().slice(0, 40)));
 
+// css animations and gsap timelines without an end (the signing demo on phones is checked apart)
+const endless = () => document.getAnimations().filter((a) => a.playState === 'running' && a.effect.getTiming().iterations === Infinity).length
+  + gsap.globalTimeline.getChildren(true, true, true).filter((t) => t.repeat() < 0 && t !== window.DocSignHow).length;
+
 const demo = async (label, width, height) => {
   const { page, errors, close } = await open('/', { viewport: { width, height } });
   const seen = await page.evaluate(() => {
@@ -66,12 +70,13 @@ const desktop = async () => {
 
   await go(page, '.folder', 0.14);
   await sleep(1800);
-  check('folder: the active tab shows the time to the next page', await page.locator('.feature-tab__time').count() === 1);
   await page.locator('#ftab-3').click();
   const turn = await page.evaluate(() => ({ ghost: document.querySelectorAll('.folder__turn').length, open: !document.getElementById('fpanel-3').hidden, ids: document.querySelectorAll('.folder__turn [id]').length }));
   check('folder: the old page turns over the new one, no doubled ids', turn.ghost === 1 && turn.open && turn.ids === 0, JSON.stringify(turn));
   await sleep(3600);
-  check('folder: the turned page is removed, self-turning stops after a click', await page.evaluate(() => !document.querySelector('.folder__turn') && !document.querySelector('.feature-tab__time') && !document.getElementById('fpanel-3').hidden));
+  check('folder: the turned page is removed', await page.evaluate(() => !document.querySelector('.folder__turn') && !document.getElementById('fpanel-3').hidden));
+  await sleep(4200);
+  check('folder: pages do not turn by themselves', await page.evaluate(() => !document.getElementById('fpanel-3').hidden));
   for (const n of [1, 5, 2, 4]) await page.locator(`#ftab-${n}`).click(); // quick clicks in a row
   await sleep(3200);
   check('folder: quick clicks end on the last page, everything visible', await page.evaluate(() => {
@@ -99,6 +104,7 @@ const desktop = async () => {
   await through(page);
   const left = await unseen(page);
   check('desktop: everything is visible after the scroll', left.length === 0, left.slice(0, 6).join(' | '));
+  check('desktop: nothing moves for ever', await page.evaluate(endless) === 0);
   check('desktop: no errors', !errors.length, errors.join(' | '));
   await close();
 };
@@ -109,6 +115,7 @@ const narrow = async (label, width, height) => {
   await through(page);
   const left = await unseen(page);
   check(`${label}: everything is visible after the scroll`, left.length === 0, left.slice(0, 6).join(' | '));
+  check(`${label}: only the signing demo repeats, and it stops off screen`, await page.evaluate(endless) === 0 && await page.evaluate(() => window.DocSignHow.paused()));
   await go(page, '.feature-tabs', 0.15);
   await page.locator('#ftab-2').tap();
   await sleep(2600);
@@ -142,6 +149,18 @@ const plain = async (label, options, prepare) => {
   }
 };
 
+// "reduce motion" switched on while the page is open
+const calm = async (label, width, height) => {
+  const { page, errors, close } = await open('/', { viewport: { width, height } });
+  await sleep(700);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await sleep(900);
+  const left = await unseen(page);
+  const state = await page.evaluate(() => ({ demo: +getComputedStyle(document.querySelector('.demo-scene--done')).opacity, live: Boolean(window.DocSignHow), hero: +getComputedStyle(document.querySelector('.hero-copy')).opacity * +getComputedStyle(document.querySelector('.hero-stage')).opacity, moving: document.getAnimations().filter((a) => a.playState === 'running').length }));
+  check(`reduced motion switched on, ${label}: the finished picture at once`, !left.length && state.demo === 1 && !state.live && state.hero === 1 && !state.moving && !errors.length, JSON.stringify(state) + left.slice(0, 5).join(' | ') + errors.join(' | '));
+  await close();
+};
+
 const widths = async (url) => {
   const { page, close } = await open(url, { reducedMotion: 'reduce', viewport: { width: 1920, height: 1000 } });
   const bad = [];
@@ -165,6 +184,7 @@ const jobs = {
   narrow: async () => { await narrow('mobile 390', 390, 844); await narrow('tablet 820', 820, 1180); },
   rest: async () => { await tariffs(); await widths('/'); await widths('/tariffs'); },
   plain: async () => { await plain('reduced motion', { reducedMotion: 'reduce' }); await plain('without GSAP', {}, (page) => page.route('**/gsap.min.js', (r) => r.abort())); },
+  calm: async () => { await calm('computer', 1440, 900); await calm('phone', 390, 844); },
 };
 const only = (process.env.PART || Object.keys(jobs).join()).split(',');
 for (const name of only) await jobs[name]();

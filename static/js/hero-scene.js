@@ -1,5 +1,5 @@
 /* DocSign — hero scene. Five effects, all inside the hero:
-     1. a living satin ribbon with running light (scene-kit.js);
+     1. a satin ribbon that draws itself once (scene-kit.js);
      2. a 3D document, wax seal and pen that follow the cursor;
      3. a pen that writes the signature and a seal that strikes the paper;
      4. a scroll exit with depth;
@@ -17,7 +17,6 @@
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const gsap = !still && window.gsap && window.ScrollTrigger ? window.gsap : null;
     const finePointer = kit.finePointer;
-    const now = () => performance.now() / 1000;
 
     /* ------------------------------------------------------------------ */
     /*  1. Ribbon                                                          */
@@ -27,7 +26,8 @@
     const ribbon = kit.ribbon({
         canvas: $('.hero-ribbon'),
         shade: $('.hero-ribbon-shadow'),
-        threads: [[1.75, .16, 0], [-1.9, .13, .45], [2.5, .1, .8]],
+        threads: [[1.75, 0, .93], [-1.9, .45, .2], [2.5, .8]],
+        hidden: Boolean(gsap),
         wave: .72, // where the seal touches the ribbon, 0..1 along it
         steps: stage.offsetWidth > 500 ? 30 : 20,
         measure() {
@@ -38,7 +38,6 @@
             return { w: hero.offsetWidth, h: hero.offsetHeight, band: w * .092, points: PATH.map(([px, py]) => [x + px * w, y + py * h]) };
         },
     });
-    if (gsap) ribbon.grow = 0;
 
     /* ------------------------------------------------------------------ */
     /*  3. Pen and seal                                                    */
@@ -94,7 +93,7 @@
             .to('.seal-3d', { autoAlpha: 1, duration: .16, ease: 'none' }, 0)
             .fromTo('.seal-shadow', { x: '70%', y: '70%', scale: 1.9, opacity: 0 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: .5, ease: 'power3.in' }, 0)
             // strikes: wax gives way, the paper dips and springs back
-            .add(() => ribbon.waves.push(now()), .5)
+            .add(ribbon.hit, .5)
             .to('.seal-3d', { scaleX: 1.09, scaleY: .92, duration: .07, ease: 'power1.out' }, .5)
             .to('.seal-3d', { scaleX: 1, scaleY: 1, duration: .75, ease: 'elastic.out(1, .42)' }, .57)
             .to('.paper-press', { y: 9, rotationX: -5, rotationY: 4, duration: .08, ease: 'power1.out' }, .5)
@@ -214,7 +213,6 @@
     // Real distance between layers: the tilt itself makes them slide past each other.
     [['.art-slab', -60], ['.art-podium', -20], ['.art-paper', 30], ['.art-pen', 120], ['.art-seal', 74], ['.tile--lock', 130], ['.tile--cloud', -30]]
         .forEach(([layer, z]) => gsap.set(layer, { z }));
-    gsap.to('.paper-sway', { rotationY: 3.2, rotationX: -1.6, y: -7, duration: 4.6, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 2.2 });
 
     if (finePointer) {
         const to = (target, prop, duration) => gsap.quickTo(target, prop, { duration, ease: 'power3.out' });
@@ -263,12 +261,18 @@
     /*  4. Scroll exit                                                     */
     /* ------------------------------------------------------------------ */
     const exit = { trigger: hero, start: 'top top', end: 'bottom top', scrub: .7 };
-    gsap.to(ribbon, { scroll: 1, ease: 'none', scrollTrigger: exit });
-    if (window.matchMedia('(min-width: 1024px)').matches) {
-        gsap.timeline({ scrollTrigger: { ...exit }, defaults: { ease: 'none' } })
+    let leaving = null; // for browsers that cannot do it in css
+    if (!kit.scrollInCss && window.matchMedia('(min-width: 1024px)').matches) {
+        leaving = gsap.timeline({ scrollTrigger: exit, defaults: { ease: 'none' } })
             .to('.hero-visual', { y: 56, scale: .88, rotationX: 16, transformPerspective: 1300, transformOrigin: '50% 45%', duration: 1 }, 0)
             .to('.hero-sign', { autoAlpha: 0, duration: .22 }, .04)
             .to('.hero-copy', { y: -70, duration: 1 }, 0)
             .to('.hero-copy', { opacity: 0, duration: .5 }, .4);
     }
+    kit.onCalm(() => {
+        if (intro) intro.progress(1);
+        if (!leaving) return;
+        leaving.scrollTrigger.kill();
+        leaving.progress(0).kill();
+    });
 })();

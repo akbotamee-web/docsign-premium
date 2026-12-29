@@ -110,7 +110,7 @@
 .demo-method__radio { display: grid; place-items: center; width: 1.7em; height: 1.7em; border-radius: 50%; border: calc(2 * var(--u)) solid rgba(74, 34, 212, .35); color: #fff; }
 .demo-method__radio .icon { width: 1.7em; height: 1.7em; padding: .3em; border-radius: 50%; background: var(--violet-500); stroke-width: 3.4; opacity: var(--on); }
 .demo-signing { display: flex; align-items: center; gap: .7em; width: calc(408 * var(--u)); margin-top: 1.5em; font-weight: 600; color: var(--violet-600); }
-.demo-spinner { width: 1.3em; height: 1.3em; flex: none; border-radius: 50%; border: .18em solid rgba(74, 34, 212, .2); border-top-color: var(--violet-500); animation: spin .9s linear infinite; }
+.demo-spinner { width: 1.3em; height: 1.3em; flex: none; border-radius: 50%; border: .18em solid rgba(74, 34, 212, .2); border-top-color: var(--violet-500); }
 .how-rig[data-method="egov"] .on-ecp, .how-rig[data-method="ecp"] .on-egov { display: none; }
 
 /* 4. Signed */
@@ -229,8 +229,6 @@
 }
 .how--scroll .how-sheet__drag { cursor: grab; touch-action: pan-y; }
 .how--scroll .how-sheet__drag:active { cursor: grabbing; }
-.how--live .how-sheet__paper { animation: howFloat 6s ease-in-out infinite alternate; }
-@keyframes howFloat { from { transform: translate3d(0, -4px, 0) rotate(-.4deg); } to { transform: translate3d(0, 5px, 0) rotate(.5deg); } }
 
 /* ---------- Phones and tablets: a tall scene of its own ---------- */
 @media (max-width: 1023px) {

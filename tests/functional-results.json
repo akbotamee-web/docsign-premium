@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-28T11:26:30.034Z",
+  "date": "2026-12-29T05:47:47.148Z",
   "passed": 113,
   "total": 113,
   "results": [
@@ -136,7 +136,7 @@
     {
       "name": "FAQ Q2 collapses on second click",
       "ok": true,
-      "detail": "0.0625"
+      "detail": "0.140625"
     },
     {
       "name": "click tab 2 selects panel 2 only",
@@ -551,7 +551,7 @@
     {
       "name": "full ECP flow: POST /check issued with signature + nonce",
       "ok": true,
-      "detail": "{\"signature\":\"MOCK-CMS-SIGNATURE\",\"nonce\":\"f2BpCakiqwKO+jlzYYbhcsmotQP2eFzN\"}"
+      "detail": "{\"signature\":\"MOCK-CMS-SIGNATURE\",\"nonce\":\"dM6/DMjyJurJDaYPLAOmJtveH9+ng7xq\"}"
     },
     {
       "name": "full ECP flow: redirected to /user/dashboard?user_id=4242",

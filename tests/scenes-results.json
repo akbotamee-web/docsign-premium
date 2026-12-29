@@ -1,21 +1,21 @@
 [
   {
-    "name": "demo mobile: upload → participants → method → signed",
-    "ok": true,
-    "detail": "upload,team,sign,done"
-  },
-  {
     "name": "demo tablet: upload → participants → method → signed",
     "ok": true,
     "detail": "upload,team,sign,done"
   },
   {
-    "name": "demo mobile: organizer + 4 invited, only example.com addresses",
+    "name": "demo mobile: upload → participants → method → signed",
+    "ok": true,
+    "detail": "upload,team,sign,done"
+  },
+  {
+    "name": "demo tablet: organizer + 4 invited, only example.com addresses",
     "ok": true,
     "detail": ""
   },
   {
-    "name": "demo tablet: organizer + 4 invited, only example.com addresses",
+    "name": "demo mobile: organizer + 4 invited, only example.com addresses",
     "ok": true,
     "detail": ""
   },
@@ -50,17 +50,17 @@
     "detail": "7.30"
   },
   {
-    "name": "folder: the active tab shows the time to the next page",
-    "ok": true,
-    "detail": ""
-  },
-  {
     "name": "folder: the old page turns over the new one, no doubled ids",
     "ok": true,
     "detail": "{\"ghost\":1,\"open\":true,\"ids\":0}"
   },
   {
-    "name": "folder: the turned page is removed, self-turning stops after a click",
+    "name": "folder: the turned page is removed",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "folder: pages do not turn by themselves",
     "ok": true,
     "detail": ""
   },
@@ -95,7 +95,62 @@
     "detail": ""
   },
   {
+    "name": "desktop: nothing moves for ever",
+    "ok": true,
+    "detail": ""
+  },
+  {
     "name": "desktop: no errors",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "mobile 390: everything is visible after the scroll",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "mobile 390: only the signing demo repeats, and it stops off screen",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "mobile 390: tabs work by touch",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "mobile 390: the page is exactly as wide as the screen, no errors",
+    "ok": true,
+    "detail": "390 "
+  },
+  {
+    "name": "mobile 390: live 3D is not loaded",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "tablet 820: everything is visible after the scroll",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "tablet 820: only the signing demo repeats, and it stops off screen",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "tablet 820: tabs work by touch",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "tablet 820: the page is exactly as wide as the screen, no errors",
+    "ok": true,
+    "detail": "820 "
+  },
+  {
+    "name": "tablet 820: live 3D is not loaded",
     "ok": true,
     "detail": ""
   },
@@ -121,46 +176,6 @@
   },
   {
     "name": "/tariffs: 14 widths from 320 to 1920, nothing sticks out",
-    "ok": true,
-    "detail": ""
-  },
-  {
-    "name": "mobile 390: everything is visible after the scroll",
-    "ok": true,
-    "detail": ""
-  },
-  {
-    "name": "mobile 390: tabs work by touch",
-    "ok": true,
-    "detail": ""
-  },
-  {
-    "name": "mobile 390: the page is exactly as wide as the screen, no errors",
-    "ok": true,
-    "detail": "390 "
-  },
-  {
-    "name": "mobile 390: live 3D is not loaded",
-    "ok": true,
-    "detail": ""
-  },
-  {
-    "name": "tablet 820: everything is visible after the scroll",
-    "ok": true,
-    "detail": ""
-  },
-  {
-    "name": "tablet 820: tabs work by touch",
-    "ok": true,
-    "detail": ""
-  },
-  {
-    "name": "tablet 820: the page is exactly as wide as the screen, no errors",
-    "ok": true,
-    "detail": "820 "
-  },
-  {
-    "name": "tablet 820: live 3D is not loaded",
     "ok": true,
     "detail": ""
   },
@@ -193,5 +208,15 @@
     "name": "without GSAP /tariffs: the finished picture, nothing hidden",
     "ok": true,
     "detail": "Failed to load resource: net::ERR_FAILED"
+  },
+  {
+    "name": "reduced motion switched on, computer: the finished picture at once",
+    "ok": true,
+    "detail": "{\"demo\":1,\"live\":false,\"hero\":1,\"moving\":0}"
+  },
+  {
+    "name": "reduced motion switched on, phone: the finished picture at once",
+    "ok": true,
+    "detail": "{\"demo\":1,\"live\":false,\"hero\":1,\"moving\":0}"
   }
 ]

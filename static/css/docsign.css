@@ -101,7 +101,6 @@ body::before {
   pointer-events: none;
   background: url('../assets/noise.svg') center / 320px 320px;
   opacity: .035;
-  mix-blend-mode: multiply;
 }
 body.modal-open, body.nav-open { overflow: hidden; }
 [hidden] { display: none !important; }
@@ -134,7 +133,6 @@ p { text-wrap: pretty; }
 .skip-link:focus { transform: translateY(0); }
 
 /* Scroll reveal states (only when motion is available) */
-.motion-ready [data-reveal] { will-change: transform, opacity; }
 .js.reveal-fallback [data-reveal],
 .js.reveal-fallback .hero-anim,
 .js.reveal-fallback .hero-stage {
@@ -301,8 +299,7 @@ p { text-wrap: pretty; }
 }
 .site-header::before {
   content: ''; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(180deg, rgba(251, 248, 247, .97), rgba(247, 243, 248, .94));
-  backdrop-filter: blur(20px) saturate(150%); -webkit-backdrop-filter: blur(20px) saturate(150%);
+  background: linear-gradient(180deg, #fbf8f7, #f7f3f8);
   opacity: 0; transition: opacity .4s ease; border-bottom: 1px solid rgba(42, 15, 102, .08);
 }
 .site-header.is-scrolled { box-shadow: 0 14px 42px -28px rgba(42, 15, 102, .45); }
@@ -536,7 +533,7 @@ p { text-wrap: pretty; }
 /* Depth: hero-scene.js moves these layers */
 .hero-motion .hero-copy .hero-anim, .hero-motion .hero-stage { opacity: 0; }
 .art-paper, .art-slab { perspective: 1400px; }
-.paper-float, .paper-sway, .paper-press { position: absolute; inset: 0; transform-style: preserve-3d; }
+.paper-float, .paper-press { position: absolute; inset: 0; transform-style: preserve-3d; }
 .pen-svg-wrap { width: 100%; height: 100%; }
 .paper-glare { position: absolute; inset: -40%; pointer-events: none; background: radial-gradient(closest-side at 44% 34%, rgba(255, 255, 255, .85), rgba(255, 255, 255, 0) 62%); mix-blend-mode: soft-light; }
 
@@ -876,6 +873,33 @@ p { text-wrap: pretty; }
   .btn { padding-inline: 20px; }
   .btn--lg { padding-inline: 24px; }
 }
+
+/* Movement tied to the scroll. The browser plays it by itself, apart from the page scripts.
+   Browsers without this feature get the same movement from hero-scene.js, sections-scene.js and site.js. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-progress { animation: progressGrow linear both; animation-timeline: scroll(root); }
+    .security { view-timeline-name: --security; }
+    .security__guilloche { animation: guillocheTurn linear both; animation-timeline: --security; }
+    .faq-mark { animation: markRise linear both; animation-timeline: view(); }
+    .footer-mark { view-timeline-name: --footer-mark; }
+    .footer-mark span { animation: footerRise linear both; animation-timeline: --footer-mark; animation-range: entry 0% entry 100%; }
+  }
+  @media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+    .hero { view-timeline-name: --hero; }
+    .hero-visual, .hero-sign, .hero-copy { animation: linear both; animation-timeline: --hero; animation-range: exit-crossing 0% exit-crossing 100%; }
+    .hero-visual { animation-name: heroLeave; transform-origin: 50% 45%; }
+    .hero-sign { animation-name: heroSignLeave; }
+    .hero-copy { animation-name: heroCopyLeave; }
+  }
+}
+@keyframes progressGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes guillocheTurn { from { transform: translate(-50%, -50%) rotate(-26deg); } to { transform: translate(-50%, -50%) rotate(26deg); } }
+@keyframes markRise { from { transform: translateY(60px); } to { transform: translateY(-30px); } }
+@keyframes footerRise { from { transform: translateY(46%); } to { transform: none; } }
+@keyframes heroLeave { from { transform: perspective(1300px) translateY(0) rotateX(0) scale(1); } to { transform: perspective(1300px) translateY(56px) rotateX(16deg) scale(.88); } }
+@keyframes heroSignLeave { 0%, 4% { opacity: 1; visibility: visible; } 26%, 100% { opacity: 0; visibility: hidden; } }
+@keyframes heroCopyLeave { 0%, 40% { opacity: 1; } 90%, 100% { opacity: 0; } 0% { transform: none; } 100% { transform: translateY(-70px); } }
 
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {

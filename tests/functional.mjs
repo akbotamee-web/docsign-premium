@@ -161,11 +161,11 @@ console.log('\n--- 1. Desktop home structure & visuals (1440x1000) ---');
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
     window.scrollTo(0, html.scrollHeight);
     await new Promise((r) => setTimeout(r, 450));
-    const t = document.querySelector('[data-scroll-progress]').style.transform;
+    const t = getComputedStyle(document.querySelector('[data-scroll-progress]')).transform;
     window.scrollTo(0, 0);
     await new Promise((r) => setTimeout(r, 250));
     html.style.scrollBehavior = prev;
-    return /scaleX\(0\.9\d*\)|scaleX\(1/.test(t);
+    return new DOMMatrix(t).a > 0.9;
   }));
 
   /* ---- FAQ ---- */
