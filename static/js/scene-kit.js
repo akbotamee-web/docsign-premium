@@ -226,8 +226,10 @@
         const copy = (on) => { body.width = on ? canvas.width : 0; body.height = on ? canvas.height : 0; }; // memory only while it is needed
 
         // While the ribbon grows, only its new steps and the pointed end are painted: the rest is copied.
+        const flat = () => !canvas.width || !canvas.height || !shade.width || !shade.height; // not laid out yet: nothing to draw on
         function paint() {
-            if (!n) refresh();
+            if (!n || flat()) refresh();
+            if (flat()) return;
             const end = Math.max(2, Math.ceil((n - 1) * grow));
             if (end === shown) return;
             const done = end >= n - 1;

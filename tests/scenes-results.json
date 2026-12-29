@@ -5,22 +5,22 @@
     "detail": "upload,team,sign,done"
   },
   {
-    "name": "demo mobile: upload → participants → method → signed",
-    "ok": true,
-    "detail": "upload,team,sign,done"
-  },
-  {
     "name": "demo tablet: organizer + 4 invited, only example.com addresses",
     "ok": true,
     "detail": ""
   },
   {
-    "name": "demo mobile: organizer + 4 invited, only example.com addresses",
+    "name": "demo tablet: no overflow, no errors",
     "ok": true,
     "detail": ""
   },
   {
-    "name": "demo tablet: no overflow, no errors",
+    "name": "demo mobile: upload → participants → method → signed",
+    "ok": true,
+    "detail": "upload,team,sign,done"
+  },
+  {
+    "name": "demo mobile: organizer + 4 invited, only example.com addresses",
     "ok": true,
     "detail": ""
   },

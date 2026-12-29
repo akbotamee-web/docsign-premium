@@ -2,8 +2,11 @@
 
 Премиальный редизайн `https://docsign.kz/` в палитре **Violet Ink**: экрю, сирень, глубокий фиолетовый
 и один коралловый акцент (печать).
-Это **локальная рабочая копия фронтенда**: production, backend, база данных и
-личный кабинет не изменялись, `push` и `deploy` не выполнялись.
+Это **рабочая копия фронтенда**: production `docsign.kz`, backend, база данных и
+личный кабинет не изменялись.
+
+**Демо:** https://akbotamee-web.github.io/docsign-premium/ — вход и оплата там имитируются,
+данные никуда не отправляются. Файлы демо лежат в ветке `gh-pages`, обновляются вручную.
 
 ## Что внутри
 
@@ -140,7 +143,7 @@ data-атрибуты). Внешних CDN нет: шрифты, иконки (�
 Требуется только Python 3 (стандартная библиотека):
 
 ```powershell
-cd C:\Users\Akbot\docsign-premium
+cd docsign-premium
 python tools\preview_server.py --port 4173
 ```
 
@@ -160,7 +163,7 @@ python tools\preview_server.py --port 4173
 
 Сценарии лежат в `tests/functional.mjs` (Node 18+, `playwright-core` и установленный
 Chromium). В этой среде использовались Chromium из
-`C:\Users\Akbot\AppData\Local\ms-playwright\chromium-1259\chrome-win64\chrome.exe`,
+`%LOCALAPPDATA%\ms-playwright\chromium-1259\chrome-win64\chrome.exe`,
 Node v26 и `playwright-core@1.52.0`.
 
 ```powershell
@@ -170,7 +173,7 @@ python tools\preview_server.py --port 4173
 # терминал 2 (PowerShell)
 cd tests
 npm.cmd install
-$env:CHROME_PATH = "C:\Users\Akbot\AppData\Local\ms-playwright\chromium-1259\chrome-win64\chrome.exe"
+$env:CHROME_PATH = "$env:LOCALAPPDATA\ms-playwright\chromium-1259\chrome-win64\chrome.exe"
 node functional.mjs
 node extended.mjs
 node egov-mobile.mjs
@@ -228,6 +231,6 @@ Chromium сам. Скриншоты по умолчанию пишутся в `.
   backend, действующая ЭЦП и Kaspi.kz. Проверены коды запросов, порядок вызовов и
   обработка ответов на mock-сервере и через mock WebSocket.
 - **3D**: печать, ручка и щит — свои модели (`tools/scene3d`), остальное — CSS/SVG/Canvas.
-- **`push`, `deploy`, изменения production не выполнялись.** Для переноса в
+- **Production не изменялся.** Для переноса в
   production нужно заменить/подключить шаблоны `index.html` и `tariffs.html` в
   существующем приложении и раздать `static/*` по тем же URL.
